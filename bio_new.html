@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ORCHESTRATOR | Lasitha Wijenayake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#d1cfe9",
+                        "primary-fixed": "#00eefc",
+                        "background": "#0e0e13",
+                        "on-surface": "#f9f5fd",
+                        "tertiary-dim": "#d1cfe9",
+                        "surface-tint": "#8ff5ff",
+                        "surface-container-lowest": "#000000",
+                        "primary-container": "#00eefc",
+                        "error": "#ff716c",
+                        "on-tertiary-fixed-variant": "#58586e",
+                        "on-tertiary-container": "#4e4e64",
+                        "outline-variant": "#48474d",
+                        "on-primary-fixed": "#003f43",
+                        "on-tertiary-fixed": "#3c3c50",
+                        "surface-container-highest": "#25252d",
+                        "surface-bright": "#2c2b33",
+                        "primary-dim": "#00deec",
+                        "tertiary": "#efecff",
+                        "tertiary-container": "#dfddf8",
+                        "secondary-container": "#870eae",
+                        "on-primary-fixed-variant": "#005e64",
+                        "surface-container": "#19191f",
+                        "on-tertiary": "#57566c",
+                        "error-dim": "#d7383b",
+                        "on-primary-container": "#005359",
+                        "on-surface-variant": "#acaab1",
+                        "secondary-dim": "#db71ff",
+                        "on-secondary-fixed": "#590076",
+                        "secondary-fixed-dim": "#edacff",
+                        "inverse-primary": "#006a71",
+                        "on-secondary-fixed-variant": "#8509ac",
+                        "surface": "#0e0e13",
+                        "tertiary-fixed": "#dfddf8",
+                        "surface-container-high": "#1f1f26",
+                        "inverse-on-surface": "#55545b",
+                        "on-primary": "#005d63",
+                        "on-error-container": "#ffa8a3",
+                        "secondary": "#db71ff",
+                        "on-secondary": "#3a004e",
+                        "inverse-surface": "#fcf8ff",
+                        "surface-variant": "#25252d",
+                        "surface-dim": "#0e0e13",
+                        "primary-fixed-dim": "#00deec",
+                        "primary": "#8ff5ff",
+                        "outline": "#76747b",
+                        "error-container": "#9f0519",
+                        "surface-container-low": "#131319",
+                        "on-error": "#490006",
+                        "on-background": "#f9f5fd",
+                        "on-secondary-container": "#fad8ff",
+                        "secondary-fixed": "#f3c0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Space Grotesk"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .inner-glow-cyan-10 {
+            box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1);
+        }
+        .glass-module {
+            background: rgba(19, 19, 25, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .technical-grid {
+            background-image: radial-gradient(circle at 1px 1px, rgba(143, 245, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface technical-grid min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl border-b border-cyan-500/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] flex justify-between items-center px-8 h-16 w-full font-['Space_Grotesk'] tracking-tight">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold tracking-tighter text-cyan-400 drop-shadow-[0_0_10px_rgba(0,240,255,0.5)]">ORCHESTRATOR</span>
+</div>
+<div class="hidden md:flex gap-8 items-center h-full">
+<a class="text-slate-400 hover:text-cyan-200 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors" href="#">Test Logs</a>
+<a class="text-cyan-400 border-b-2 border-cyan-400 pb-1 h-full flex items-center mt-1" href="#">Bio</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors" href="#">Map</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:bg-cyan-500/5 p-2 rounded-lg cursor-pointer transition-all duration-300">account_tree</span>
+<span class="material-symbols-outlined text-slate-400 hover:bg-cyan-500/5 p-2 rounded-lg cursor-pointer transition-all duration-300">settings</span>
+<img alt="Lasitha Wijenayake Profile" class="w-8 h-8 rounded-full border border-cyan-500/30" data-alt="professional portrait of a tech expert with short dark hair and a confident expression in a high-tech studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPbTAw8zjiFtKp8ELKS1uBYkzelmepvpBAdOQoYlLKGE8vzKr5CXn1SbjlP9CaZLwOQV31xl3MSauM2vpYJKj4ioCGH_flNvo8hSLqZ6W4L_bOqhZQ0thVec0DH2B9SZwmpJj2VYh0t7SqKL_KN-73a4M4wsRCdNSz1DKTA-Immzp-J3Y3lLPWMq30hKO97aXISMDjMrDiGMDlyj9xm5uIP2IU2pe_9viTWTNfMRCHoMzV7_FFPh6UxO_vlSARis0wZZBEmpSPb4UN"/>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-slate-950/40 backdrop-blur-lg border-r border-cyan-500/10 flex flex-col py-6 px-4 gap-8 font-['JetBrains_Mono'] text-xs uppercase tracking-widest hidden md:flex">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center border border-cyan-400/30">
+<span class="material-symbols-outlined text-cyan-400 text-sm">terminal</span>
+</div>
+<div>
+<div class="text-cyan-400 font-bold">MISSION CONTROL</div>
+<div class="text-[8px] text-slate-500 tracking-normal normal-case">Active Session: 0x8F92</div>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50 transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-lg">terminal</span>
+<span>Terminal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50 transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-lg">insights</span>
+<span>Pulse</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-cyan-500/10 text-cyan-400 border-r-4 border-cyan-400 transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-lg">biotech</span>
+<span>Diagnostic</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50 transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-lg">hub</span>
+<span>Nodes</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-500">
+<span class="material-symbols-outlined text-lg">sensors</span>
+<span>System Status</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-500">
+<span class="material-symbols-outlined text-lg">power_settings_new</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-16 min-h-screen p-8">
+<!-- Hero Section: Cyber-futuristic Profile -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+<div class="lg:col-span-8 glass-module rounded-xl p-8 border border-cyan-500/10 flex flex-col md:flex-row gap-8 relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl"></div>
+<div class="shrink-0 relative">
+<div class="w-48 h-48 rounded-xl border-2 border-cyan-400/20 p-2 overflow-hidden bg-surface-container-lowest">
+<img alt="Lasitha Wijenayake GitHub Bio Image" class="w-full h-full object-cover rounded-lg filter grayscale hover:grayscale-0 transition-all duration-500" data-alt="a monochromatic, high-contrast headshot of a software engineer integrated into a futuristic digital interface with floating data metrics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5AZPlaYZrhWqC4vrPQ30M4Hm-f97vIYuAshtl0EaCeobY5OZZS7TTO7HxL-sTCsjmza_UWmgagm2vazTBx4NyoHXfdNGyx-BAbE5LwZYkfeX_wnBTGpLwniQlvNJYHOR2yK8Q9b6xMY-NAYq1TleuYTPiBNSrakJIU4pONN8MeVhk-6xyo9HchY87vJJpSZjlKIV-srI41c_N1iisVXsKSve97ScZSKIJN3Xi8-0yNJW4pKYUf-4Vi1qwNQfBUmifrwGRQlrpeVMh"/>
+</div>
+<div class="absolute -bottom-3 -right-3 px-3 py-1 bg-cyan-400 text-on-primary-container font-headline font-bold text-[10px] tracking-widest uppercase rounded-sm flex items-center gap-2">
+<span class="w-2 h-2 bg-white rounded-full animate-pulse"></span> Verified SDET
+                    </div>
+</div>
+<div class="flex flex-col justify-center">
+<h1 class="text-4xl md:text-5xl font-headline font-bold tracking-tighter text-on-surface mb-2">
+                        LASITHA <span class="text-primary-fixed">WIJENAYAKE</span>
+</h1>
+<div class="flex items-center gap-4 mb-4">
+<span class="text-secondary-fixed-dim font-label text-sm uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-base">verified</span> Cypress Ambassador
+                        </span>
+<span class="text-outline text-sm font-label">/</span>
+<span class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Colombo, Sri Lanka</span>
+</div>
+<p class="text-on-surface-variant font-body leading-relaxed max-w-xl">
+                        Architecting invisible infrastructure for high-performance automation. Specializing in end-to-end testing frameworks that scale with the speed of thought. Bridging the gap between human intent and machine execution.
+                    </p>
+</div>
+</div>
+<!-- Stats Module -->
+<div class="lg:col-span-4 grid grid-cols-2 gap-4">
+<div class="glass-module rounded-xl p-6 border border-cyan-500/10 flex flex-col justify-between">
+<span class="font-label text-[10px] text-cyan-400/60 uppercase tracking-[0.2em]">Stability</span>
+<div class="text-3xl font-headline font-bold text-on-surface">99.9%</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-2">
+<div class="bg-cyan-400 h-full w-[99.9%] rounded-full shadow-[0_0_8px_rgba(0,238,252,0.5)]"></div>
+</div>
+</div>
+<div class="glass-module rounded-xl p-6 border border-cyan-500/10 flex flex-col justify-between">
+<span class="font-label text-[10px] text-secondary-fixed-dim/60 uppercase tracking-[0.2em]">Deployments</span>
+<div class="text-3xl font-headline font-bold text-on-surface">1.2k+</div>
+<span class="text-[10px] text-on-surface-variant mt-2">Manual actions bypassed</span>
+</div>
+<div class="lg:col-span-2 glass-module rounded-xl p-6 border border-cyan-500/10 flex flex-col gap-4">
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-[0.2em]">System Status</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error-dim">settings_heart</span>
+<div class="flex flex-col">
+<span class="text-sm font-label font-medium">CORE ENGINE ACTIVE</span>
+<span class="text-[10px] font-label text-on-surface-variant">Pulse: 60bpm | Temp: Optimal</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Experience and Skills -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Experience Timeline -->
+<div class="lg:col-span-7 glass-module rounded-xl border border-cyan-500/10 p-8">
+<div class="flex justify-between items-center mb-10">
+<h2 class="text-xl font-headline font-bold tracking-tight flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed">history</span>
+                        DEPLOYMENT TIMELINE
+                    </h2>
+</div>
+<div class="space-y-12 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-cyan-500/10">
+<!-- Item 1 -->
+<div class="relative pl-10 group">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-surface-container border-2 border-primary-fixed flex items-center justify-center z-10 group-hover:shadow-[0_0_15px_rgba(143,245,255,0.4)] transition-all">
+<div class="w-2 h-2 bg-primary-fixed rounded-full"></div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+<h3 class="text-lg font-headline font-bold text-on-surface">Senior SDET</h3>
+<span class="font-label text-[10px] px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded uppercase">Present</span>
+</div>
+<div class="text-primary-fixed font-label text-xs tracking-widest mb-3 uppercase">Global_Tech_Systems</div>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">
+                            Orchestrating large-scale automation architectures using Cypress and Playwright. Managed distributed CI/CD pipelines across 50+ microservices. Reduced regression runtime by 65%.
+                        </p>
+<div class="flex gap-2 flex-wrap">
+<span class="px-2 py-1 bg-surface-container-highest text-[9px] text-on-surface-variant font-label rounded">Infrastructure</span>
+<span class="px-2 py-1 bg-surface-container-highest text-[9px] text-on-surface-variant font-label rounded">Kubernetes</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="relative pl-10 group">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-surface-container border-2 border-outline-variant flex items-center justify-center z-10 group-hover:border-secondary-dim transition-all">
+<div class="w-2 h-2 bg-outline-variant group-hover:bg-secondary-dim rounded-full"></div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+<h3 class="text-lg font-headline font-bold text-on-surface">Automation Specialist</h3>
+<span class="font-label text-[10px] px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded uppercase">2020 - 2022</span>
+</div>
+<div class="text-secondary-fixed-dim font-label text-xs tracking-widest mb-3 uppercase">Cyber_Dyne_Labs</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                            Engineered proprietary Selenium-based testing frameworks for hardware integration. Implemented AI-driven self-healing selectors for legacy web portals.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Skill Matrix & Technical Specs -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Holographic Skill Matrix -->
+<div class="glass-module rounded-xl border border-cyan-500/10 p-8 flex-1 overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-cyan-400/20 text-6xl">blur_on</span>
+</div>
+<h2 class="text-xl font-headline font-bold tracking-tight mb-8">SKILL MATRIX</h2>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-xs text-on-surface-variant">Core Automation</span>
+<span class="font-label text-xs text-cyan-400">95%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-sm border border-outline-variant/30">
+<div class="bg-primary-fixed h-full w-[95%] shadow-[0_0_10px_rgba(0,238,252,0.4)]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-xs text-on-surface-variant">Scripting &amp; Logic</span>
+<span class="font-label text-xs text-cyan-400">90%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-sm border border-outline-variant/30">
+<div class="bg-primary-fixed h-full w-[90%] shadow-[0_0_10px_rgba(0,238,252,0.4)]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-xs text-on-surface-variant">DevOps &amp; Orchestration</span>
+<span class="font-label text-xs text-cyan-400">85%</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 rounded-sm border border-outline-variant/30">
+<div class="bg-primary-fixed h-full w-[85%] shadow-[0_0_10px_rgba(0,238,252,0.4)]"></div>
+</div>
+</div>
+</div>
+<div class="mt-10 pt-6 border-t border-cyan-500/10">
+<div class="text-[10px] font-label text-on-surface-variant uppercase tracking-[0.2em] mb-4">Neural Networks (Tools)</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-high border border-outline-variant text-[11px] font-label text-on-surface-variant rounded-md">Cypress</span>
+<span class="px-3 py-1 bg-surface-container-high border border-outline-variant text-[11px] font-label text-on-surface-variant rounded-md">Playwright</span>
+<span class="px-3 py-1 bg-surface-container-high border border-outline-variant text-[11px] font-label text-on-surface-variant rounded-md">Selenium</span>
+<span class="px-3 py-1 bg-surface-container-high border border-outline-variant text-[11px] font-label text-on-surface-variant rounded-md">Appium</span>
+</div>
+</div>
+</div>
+<!-- Technical Specs Module -->
+<div class="glass-module rounded-xl border border-cyan-500/10 p-8 bg-gradient-to-br from-surface-container-low to-black">
+<h2 class="text-xl font-headline font-bold tracking-tight mb-6">TECHNICAL SPECS</h2>
+<div class="grid grid-cols-2 gap-y-4 gap-x-8">
+<div class="flex flex-col gap-1">
+<span class="text-[9px] font-label text-on-surface-variant uppercase">Runtime Env</span>
+<span class="text-sm font-label text-cyan-400">Docker / K8s</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[9px] font-label text-on-surface-variant uppercase">Languages</span>
+<span class="text-sm font-label text-cyan-400">TS / Python</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[9px] font-label text-on-surface-variant uppercase">CI Systems</span>
+<span class="text-sm font-label text-cyan-400">Jenkins / GitHub</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[9px] font-label text-on-surface-variant uppercase">Architecture</span>
+<span class="text-sm font-label text-cyan-400">Microservices</span>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-primary text-on-primary font-headline font-bold text-sm tracking-widest rounded shadow-[0_0_15px_rgba(0,240,255,0.4)] hover:bg-primary-container transition-all uppercase">
+                        Initialize Diagnostic
+                    </button>
+</div>
+</div>
+</section>
+<!-- Project Visualization (Implicit) -->
+<section class="mt-12">
+<div class="glass-module rounded-xl border border-cyan-500/10 p-8 overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-xl font-headline font-bold tracking-tight">NODES &amp; REPOSITORIES</h2>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></div>
+<span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Scanning live source</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Project Card 1 -->
+<div class="bg-surface-container-lowest/40 p-5 border border-outline-variant/20 rounded-lg hover:border-cyan-400/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary-dim">hub</span>
+<span class="text-[10px] font-label text-on-surface-variant">TS</span>
+</div>
+<h4 class="font-headline font-bold mb-2 text-on-surface group-hover:text-cyan-400 transition-colors">Framework_Orchestrator</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">Autonomous testing layer for high-concurrency e-commerce engines.</p>
+</div>
+<!-- Project Card 2 -->
+<div class="bg-surface-container-lowest/40 p-5 border border-outline-variant/20 rounded-lg hover:border-cyan-400/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary-fixed">terminal</span>
+<span class="text-[10px] font-label text-on-surface-variant">PY</span>
+</div>
+<h4 class="font-headline font-bold mb-2 text-on-surface group-hover:text-cyan-400 transition-colors">Pulse_Monitor_v2</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">Real-time health telemetry collector for distributed test nodes.</p>
+</div>
+<!-- Project Card 3 -->
+<div class="bg-surface-container-lowest/40 p-5 border border-outline-variant/20 rounded-lg hover:border-cyan-400/50 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">data_thresholding</span>
+<span class="text-[10px] font-label text-on-surface-variant">JS</span>
+</div>
+<h4 class="font-headline font-bold mb-2 text-on-surface group-hover:text-cyan-400 transition-colors">Visual_Regression_Core</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">Pixel-perfect automated diff engine with AI noise reduction.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-slate-950/80 backdrop-blur-xl border-t border-cyan-500/10 flex justify-around items-center h-16 z-50">
+<button class="flex flex-col items-center justify-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">terminal</span>
+<span class="text-[8px] font-label uppercase">Dash</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-cyan-400">
+<span class="material-symbols-outlined">biotech</span>
+<span class="text-[8px] font-label uppercase">Bio</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">hub</span>
+<span class="text-[8px] font-label uppercase">Nodes</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[8px] font-label uppercase">Config</span>
+</button>
+</nav>
+</body></html>

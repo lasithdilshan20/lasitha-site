@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#3c3c50",
+                    "on-surface-variant": "#acaab1",
+                    "on-secondary-container": "#fad8ff",
+                    "on-background": "#f9f5fd",
+                    "error": "#ff716c",
+                    "primary": "#8ff5ff",
+                    "primary-dim": "#00deec",
+                    "secondary-fixed-dim": "#edacff",
+                    "tertiary": "#efecff",
+                    "on-primary-fixed": "#003f43",
+                    "inverse-primary": "#006a71",
+                    "inverse-on-surface": "#55545b",
+                    "on-primary-container": "#005359",
+                    "tertiary-container": "#dfddf8",
+                    "surface-container-low": "#131319",
+                    "error-container": "#9f0519",
+                    "primary-container": "#00eefc",
+                    "surface-container": "#19191f",
+                    "surface": "#0e0e13",
+                    "error-dim": "#d7383b",
+                    "surface-container-lowest": "#000000",
+                    "surface-dim": "#0e0e13",
+                    "on-primary": "#005d63",
+                    "background": "#0e0e13",
+                    "on-tertiary-fixed-variant": "#58586e",
+                    "surface-bright": "#2c2b33",
+                    "on-secondary-fixed-variant": "#8509ac",
+                    "outline-variant": "#48474d",
+                    "on-tertiary-container": "#4e4e64",
+                    "surface-tint": "#8ff5ff",
+                    "tertiary-fixed-dim": "#d1cfe9",
+                    "surface-container-high": "#1f1f26",
+                    "on-secondary": "#3a004e",
+                    "surface-variant": "#25252d",
+                    "secondary-dim": "#db71ff",
+                    "on-surface": "#f9f5fd",
+                    "on-error": "#490006",
+                    "primary-fixed": "#00eefc",
+                    "on-tertiary": "#57566c",
+                    "tertiary-fixed": "#dfddf8",
+                    "secondary-fixed": "#f3c0ff",
+                    "surface-container-highest": "#25252d",
+                    "primary-fixed-dim": "#00deec",
+                    "tertiary-dim": "#d1cfe9",
+                    "on-primary-fixed-variant": "#005e64",
+                    "on-error-container": "#ffa8a3",
+                    "secondary-container": "#870eae",
+                    "outline": "#76747b",
+                    "inverse-surface": "#fcf8ff",
+                    "secondary": "#db71ff",
+                    "on-secondary-fixed": "#590076"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Space Grotesk"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-conduit {
+            box-shadow: 0 0 10px rgba(143, 245, 255, 0.3);
+        }
+        .glass-panel {
+            background: rgba(19, 19, 25, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .orbital-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-cyan-500/10 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full shadow-[inset_0_1px_1px_rgba(143,245,255,0.1)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.4)] font-['Space_Grotesk']">ORCHESTRATOR</span>
+<div class="hidden md:flex items-center gap-6 font-['Space_Grotesk'] tracking-tight">
+<a class="text-slate-400 font-medium hover:text-cyan-200 hover:bg-white/5 transition-all px-2 py-1" href="#">Terminal</a>
+<a class="text-slate-400 font-medium hover:text-cyan-200 hover:bg-white/5 transition-all px-2 py-1" href="#">Test Logs</a>
+<a class="text-slate-400 font-medium hover:text-cyan-200 hover:bg-white/5 transition-all px-2 py-1" href="#">System Bio</a>
+<a class="text-cyan-400 font-bold border-b-2 border-cyan-400 px-2 py-1" href="#">Station Map</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-cyan-400 transition-colors">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</button>
+<button class="text-slate-400 hover:text-cyan-400 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="Engineer Avatar" class="w-full h-full object-cover" data-alt="Cyberpunk engineer profile avatar with neon visor highlights and dark techwear aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMyHlT0d9Jf71Eh9-kLz49Ac9ZbBJcNIKhu4VKjqQAh845N8SF8QQBqMGjGSu6mX_f9RM-ZUBOq8bd6JH9W1YUD_UAfpw4WlX2zzagcWUhbReykHRejpidE0grAexbidgjCq1e2RwQY5526g4xJy8NBbkpSV6BZ_vrhsOrQqzeQVnzJKjbJCCY9_-NIb0dELpmFKeyayivPPatyg2Hc_brLmdFNFT97K00PF7s64AN6_aGGGWT1SacxYYPUz6rT56erp5lA4m_PVhf"/>
+</div>
+</div>
+</nav>
+<div class="flex min-h-screen pt-16">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-full sticky left-0 top-16 h-[calc(100vh-4rem)] w-64 border-r border-cyan-500/10 bg-slate-950/80 backdrop-blur-2xl shadow-[20px_0_40px_rgba(0,240,255,0.02)]">
+<div class="p-6 border-b border-outline-variant/10">
+<div class="flex flex-col gap-1">
+<span class="text-cyan-400 font-['Space_Grotesk'] font-black tracking-widest text-lg">ORCHESTRATOR</span>
+<span class="font-['JetBrains_Mono'] text-[10px] text-slate-500 tracking-[0.2em]">V1.0.4-STABLE</span>
+</div>
+</div>
+<nav class="flex-1 py-6 font-['JetBrains_Mono'] text-xs uppercase tracking-widest">
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Terminal</span>
+</a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span>Test Logs</span>
+</a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>System Bio</span>
+</a>
+<a class="bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 flex items-center gap-3 px-4 py-3" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span>Station Map</span>
+</a>
+</nav>
+<div class="p-6">
+<button class="w-full py-3 bg-primary text-on-primary font-bold text-xs tracking-widest shadow-[0_0_15px_rgba(0,240,255,0.4)] hover:brightness-110 active:translate-x-1 transition-all">
+                    RUN_DIAGNOSTICS
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 relative overflow-hidden bg-surface">
+<!-- Background Map Visual -->
+<div class="absolute inset-0 z-0 opacity-20 overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] border border-cyan-500/5 rounded-full"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-cyan-500/10 rounded-full"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-cyan-500/20 rounded-full"></div>
+<!-- Network Nodes (Simulated) -->
+<div class="absolute top-[20%] left-[30%] w-2 h-2 bg-primary rounded-full shadow-[0_0_10px_#8ff5ff]"></div>
+<div class="absolute top-[70%] left-[20%] w-2 h-2 bg-primary rounded-full shadow-[0_0_10px_#8ff5ff]"></div>
+<div class="absolute top-[40%] right-[25%] w-2 h-2 bg-primary rounded-full shadow-[0_0_10px_#8ff5ff]"></div>
+<div class="absolute top-[80%] right-[35%] w-2 h-2 bg-primary rounded-full shadow-[0_0_10px_#8ff5ff]"></div>
+<!-- Connecting Lines -->
+<svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<line stroke="#8ff5ff" stroke-dasharray="4 2" stroke-width="0.5" x1="30%" x2="50%" y1="20%" y2="50%"></line>
+<line stroke="#8ff5ff" stroke-dasharray="4 2" stroke-width="0.5" x1="20%" x2="50%" y1="70%" y2="50%"></line>
+<line stroke="#8ff5ff" stroke-dasharray="4 2" stroke-width="0.5" x1="75%" x2="50%" y1="40%" y2="50%"></line>
+<line stroke="#8ff5ff" stroke-dasharray="4 2" stroke-width="0.5" x1="65%" x2="50%" y1="80%" y2="50%"></line>
+</svg>
+</div>
+<div class="relative z-10 p-6 md:p-12 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 min-h-[calc(100vh-8rem)] items-center">
+<!-- Left: Station Map & Navigation Orbital -->
+<div class="lg:col-span-5 flex flex-col gap-8 order-2 lg:order-1">
+<div class="space-y-2">
+<span class="font-['JetBrains_Mono'] text-primary text-xs tracking-widest block">SYSTEM_HIERARCHY</span>
+<h1 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter text-on-surface">Station Map</h1>
+<p class="text-on-surface-variant max-w-sm text-sm leading-relaxed">
+                            Navigate through the core architectural layers of the Orchestrator environment. High-frequency communication channels active.
+                        </p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Navigation Nodes -->
+<div class="glass-panel p-4 rounded border border-outline-variant/20 hover:border-primary/40 transition-all group">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-headline font-bold text-sm">Terminal</span>
+</div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-on-surface-variant block uppercase">Root Interface</span>
+</div>
+<div class="glass-panel p-4 rounded border border-outline-variant/20 hover:border-primary/40 transition-all group">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="analytics">analytics</span>
+<span class="font-headline font-bold text-sm">Logs</span>
+</div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-on-surface-variant block uppercase">Execution Data</span>
+</div>
+<div class="glass-panel p-4 rounded border border-outline-variant/20 hover:border-primary/40 transition-all group">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="fingerprint">fingerprint</span>
+<span class="font-headline font-bold text-sm">Bio</span>
+</div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-on-surface-variant block uppercase">Identity Hash</span>
+</div>
+<div class="glass-panel p-4 rounded border border-outline-variant/20 bg-primary/10 border-primary/40">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="explore">explore</span>
+<span class="font-headline font-bold text-sm">Station</span>
+</div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-primary block uppercase">Active Module</span>
+</div>
+</div>
+<!-- Orbital Satellites (Socials) -->
+<div class="flex items-center gap-6 mt-8">
+<span class="font-['JetBrains_Mono'] text-[10px] text-slate-500 uppercase tracking-widest">Orbital Links:</span>
+<div class="flex gap-4">
+<a class="orbital-float w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="language">language</span>
+</a>
+<a class="orbital-float w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#" style="animation-delay: 1s">
+<span class="material-symbols-outlined text-[18px]" data-icon="alternate_email">alternate_email</span>
+</a>
+<a class="orbital-float w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#" style="animation-delay: 2s">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Right: Uplink Communication Module -->
+<div class="lg:col-span-7 order-1 lg:order-2">
+<div class="glass-panel p-8 md:p-10 rounded-xl border border-primary/20 shadow-[0_0_50px_rgba(0,240,255,0.05)] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 font-['JetBrains_Mono'] text-[10px] text-primary/40">
+                            ID: 0x8892-TRANS
+                        </div>
+<div class="flex items-center gap-4 mb-10">
+<div class="w-12 h-12 flex items-center justify-center bg-primary/10 border border-primary/30 rounded">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="sensors">sensors</span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-2xl tracking-tight">Establish Uplink</h2>
+<p class="font-['JetBrains_Mono'] text-xs text-on-surface-variant">SECURE_CHANNEL_READY</p>
+</div>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-['JetBrains_Mono'] text-[10px] text-primary uppercase tracking-widest ml-1">Identity_String</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-sm font-['JetBrains_Mono'] placeholder:text-slate-600 transition-all p-3" placeholder="ENTER NAME" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-['JetBrains_Mono'] text-[10px] text-primary uppercase tracking-widest ml-1">Contact_Address</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-sm font-['JetBrains_Mono'] placeholder:text-slate-600 transition-all p-3" placeholder="EMAIL@PROTOCOL.IO" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-['JetBrains_Mono'] text-[10px] text-primary uppercase tracking-widest ml-1">Transmission_Payload</label>
+<textarea class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant focus:border-primary focus:ring-0 text-sm font-['JetBrains_Mono'] placeholder:text-slate-600 transition-all p-3 resize-none" placeholder="INITIATE MESSAGE SEQUENCE..." rows="4"></textarea>
+</div>
+<button class="w-full mt-4 flex items-center justify-center gap-3 py-4 bg-primary text-on-primary font-bold tracking-[0.2em] shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_30px_rgba(0,240,255,0.5)] transition-all group overflow-hidden relative" type="submit">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+                                TRANSMIT_DATA
+                                <div class="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 skew-x-12"></div>
+</button>
+</form>
+</div>
+<!-- Location Status -->
+<div class="mt-6 flex justify-between items-center px-4">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-['JetBrains_Mono'] text-[10px] text-on-surface-variant uppercase">Current Station:</span>
+<span class="font-['JetBrains_Mono'] text-[10px] text-primary font-bold">NODE_01 (SAN FRANCISCO, CA)</span>
+</div>
+<div class="font-['JetBrains_Mono'] text-[10px] text-slate-500">
+                            SIGNAL_STRENGTH: 98%
+                        </div>
+</div>
+</div>
+</div>
+<!-- Bottom Spacing for mobile nav -->
+<div class="h-24 lg:hidden"></div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center py-3 px-2 bg-slate-950/90 backdrop-blur-lg z-50 rounded-t-xl border-t border-cyan-500/20 shadow-[0_-10px_30px_rgba(0,0,0,0.8)] font-['JetBrains_Mono'] text-[10px]">
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60 active:bg-cyan-500/10 transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span>Terminal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60 active:bg-cyan-500/10 transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long">receipt_long</span>
+<span>Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60 active:bg-cyan-500/10 transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="account_circle">account_circle</span>
+<span>Bio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-cyan-400 scale-110 drop-shadow-[0_0_5px_rgba(0,240,255,0.5)] active:bg-cyan-500/10 transition-all duration-300" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="explore">explore</span>
+<span>Map</span>
+</a>
+</nav>
+<!-- Map Contextual Component -->
+<div class="fixed bottom-6 right-6 hidden lg:block z-20">
+<div class="glass-panel p-3 rounded-full border border-primary/20 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/50">
+<img class="w-full h-full object-cover" data-alt="Stylized high-contrast digital map interface showing circuit-like street patterns in neon cyan over deep charcoal" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ20KsMArK3eastALvOzddwQaK7ptIYI-J_s1PUt5g3LprtfgYtdWqbMd-dOoE2EWYD5mbtsu8461lzlVpChkVcMyT6bK4SMdejLzTIeFScUEDq6_KNHUNr2GK11gmxhw2mFNgSD71KgVbVaCeeiJly3ztmtcnPyvbyrvWPN6512ocZpx6XwpolRJS9bHor0acdYIraCHTUrfVIXZ1wMfRsRsz5shMxPIibXTJoEosoWMKF5DBIX-1pUHa1_QD4YQD6P4CG99fqF1g"/>
+</div>
+<div class="pr-2">
+<p class="font-['JetBrains_Mono'] text-[9px] text-primary leading-none mb-1 uppercase">Relay_Active</p>
+<p class="font-headline font-bold text-[11px] leading-none uppercase">Grid_Sector_SF</p>
+</div>
+</div>
+</div>
+</body></html>

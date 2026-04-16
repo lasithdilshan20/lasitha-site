@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#3c3c50",
+                        "on-surface-variant": "#acaab1",
+                        "on-secondary-container": "#fad8ff",
+                        "on-background": "#f9f5fd",
+                        "error": "#ff716c",
+                        "primary": "#8ff5ff",
+                        "primary-dim": "#00deec",
+                        "secondary-fixed-dim": "#edacff",
+                        "tertiary": "#efecff",
+                        "on-primary-fixed": "#003f43",
+                        "inverse-primary": "#006a71",
+                        "inverse-on-surface": "#55545b",
+                        "on-primary-container": "#005359",
+                        "tertiary-container": "#dfddf8",
+                        "surface-container-low": "#131319",
+                        "error-container": "#9f0519",
+                        "primary-container": "#00eefc",
+                        "surface-container": "#19191f",
+                        "surface": "#0e0e13",
+                        "error-dim": "#d7383b",
+                        "surface-container-lowest": "#000000",
+                        "surface-dim": "#0e0e13",
+                        "on-primary": "#005d63",
+                        "background": "#0e0e13",
+                        "on-tertiary-fixed-variant": "#58586e",
+                        "surface-bright": "#2c2b33",
+                        "on-secondary-fixed-variant": "#8509ac",
+                        "outline-variant": "#48474d",
+                        "on-tertiary-container": "#4e4e64",
+                        "surface-tint": "#8ff5ff",
+                        "tertiary-fixed-dim": "#d1cfe9",
+                        "surface-container-high": "#1f1f26",
+                        "on-secondary": "#3a004e",
+                        "surface-variant": "#25252d",
+                        "secondary-dim": "#db71ff",
+                        "on-surface": "#f9f5fd",
+                        "on-error": "#490006",
+                        "primary-fixed": "#00eefc",
+                        "on-tertiary": "#57566c",
+                        "tertiary-fixed": "#dfddf8",
+                        "secondary-fixed": "#f3c0ff",
+                        "surface-container-highest": "#25252d",
+                        "primary-fixed-dim": "#00deec",
+                        "tertiary-dim": "#d1cfe9",
+                        "on-primary-fixed-variant": "#005e64",
+                        "on-error-container": "#ffa8a3",
+                        "secondary-container": "#870eae",
+                        "outline": "#76747b",
+                        "inverse-surface": "#fcf8ff",
+                        "secondary": "#db71ff",
+                        "on-secondary-fixed": "#590076"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Space Grotesk"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(19, 19, 25, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .data-stream {
+            background: linear-gradient(0deg, transparent 0%, rgba(143, 245, 255, 0.05) 50%, transparent 100%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 w-full z-50 border-b border-cyan-500/10 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full shadow-[inset_0_1px_1px_rgba(143,245,255,0.1)]">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold tracking-tighter text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.4)] font-['Space_Grotesk']">ORCHESTRATOR</span>
+<div class="hidden md:flex gap-6 ml-10">
+<a class="text-slate-400 font-medium hover:text-cyan-200 hover:bg-white/5 transition-all px-3 py-1 font-['Space_Grotesk'] tracking-tight" href="#">Terminal</a>
+<a class="text-cyan-400 font-bold border-b-2 border-cyan-400 px-3 py-1 font-['Space_Grotesk'] tracking-tight" href="#">Test Logs</a>
+<a class="text-slate-400 font-medium hover:text-cyan-200 hover:bg-white/5 transition-all px-3 py-1 font-['Space_Grotesk'] tracking-tight" href="#">System Bio</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-cyan-400 cursor-pointer hover:text-cyan-200 transition-all">settings</span>
+<span class="material-symbols-outlined text-cyan-400 cursor-pointer hover:text-cyan-200 transition-all">terminal</span>
+<div class="h-8 w-8 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="Engineer Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a futuristic cybernetic engineer wearing sleek glass visors and dark techwear, neon cyan lighting reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjy02fLh8YdieZByd_4HdvJQSEjR2BXhuKi4A1mZRTiexvA24HBW9SLwHzxwtC16Ssn_3h0uYTp5lziiQgMdwWBCqtbP5_bWTAxLSpGiBTfXJpYoRjCNmLjuB-yeJ39VKFjdG1zqKGC6Gu4qMEguv4CaKmc7kH9FsDCKh5PH5QlNM_dAH8Edm-wIypd1cA8XAe85VyArpI6eN4eWrBPE4EnP3l9XHR88CY9F--f9LblT0nN20KUthWjR8hzKMrbgzXwXSKrRv8PfdQ"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-[72px]">
+<!-- SideNavBar Shell -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-72px)] sticky top-[72px] left-0 w-64 border-r border-cyan-500/10 bg-slate-950/80 backdrop-blur-2xl shadow-[20px_0_40px_rgba(0,240,255,0.02)]">
+<div class="p-6">
+<div class="text-cyan-400 font-['Space_Grotesk'] font-black text-xl mb-1">ORCHESTRATOR</div>
+<div class="text-slate-500 font-['JetBrains_Mono'] text-[10px] tracking-widest">V1.0.4-STABLE</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 font-['JetBrains_Mono'] text-xs uppercase tracking-widest hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Terminal
+                </a>
+<a class="bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 flex items-center gap-3 px-4 py-3 font-['JetBrains_Mono'] text-xs uppercase tracking-widest active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+                    Test Logs
+                </a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 font-['JetBrains_Mono'] text-xs uppercase tracking-widest hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                    System Bio
+                </a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 font-['JetBrains_Mono'] text-xs uppercase tracking-widest hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined">hub</span>
+                    Station Map
+                </a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full py-3 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-['JetBrains_Mono'] text-[10px] tracking-widest font-bold hover:bg-cyan-500/20 transition-all shadow-[0_0_15px_rgba(0,240,255,0.1)]">
+                    RUN_DIAGNOSTICS
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 lg:p-10 relative overflow-hidden bg-surface">
+<!-- Background Data Stream Effect -->
+<div class="absolute inset-0 pointer-events-none opacity-20 data-stream"></div>
+<div class="relative z-10 max-w-6xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#8ff5ff]"></span>
+<span class="font-mono text-xs text-primary-dim uppercase tracking-[0.2em]">Live Database Connection</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-headline font-bold tracking-tighter text-on-surface">TEST_LOGS</h1>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-low border border-outline-variant px-4 py-2 flex items-center gap-3">
+<span class="font-mono text-[10px] text-on-surface-variant">NODE_ID:</span>
+<span class="font-mono text-xs text-primary">TR-8829-PX</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant px-4 py-2 flex items-center gap-3">
+<span class="font-mono text-[10px] text-on-surface-variant">UPTIME:</span>
+<span class="font-mono text-xs text-primary">1248:12:09</span>
+</div>
+</div>
+</div>
+<!-- Glassmorphic Terminal Card -->
+<div class="glass-panel border border-cyan-500/10 rounded-lg overflow-hidden shadow-2xl">
+<!-- Terminal Toolbar -->
+<div class="bg-surface-container-high px-6 py-3 flex items-center justify-between border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error-dim opacity-50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary-fixed-dim opacity-50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary-dim opacity-50"></div>
+</div>
+<div class="h-4 w-px bg-outline-variant/50"></div>
+<span class="font-mono text-[10px] text-on-surface-variant tracking-widest">MISSION_MANIFEST.JSON</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer hover:text-primary transition-colors">filter_list</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer hover:text-primary transition-colors">download</span>
+</div>
+</div>
+<!-- Logs Database Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest/50 text-[10px] font-mono uppercase tracking-[0.2em] text-on-surface-variant">
+<th class="px-6 py-4 font-medium">Timestamp</th>
+<th class="px-6 py-4 font-medium">Mission_Identifier</th>
+<th class="px-6 py-4 font-medium">Protocol</th>
+<th class="px-6 py-4 font-medium">Status</th>
+<th class="px-6 py-4 font-medium text-right">Coverage</th>
+</tr>
+</thead>
+<tbody class="font-mono text-xs">
+<!-- Log Entry 1 -->
+<tr class="border-b border-outline-variant/10 hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-on-surface-variant">2023.10.12 14:22:01</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-on-surface font-bold group-hover:text-primary transition-colors">PROJECT_NEBULA_REFACTOR</span>
+<span class="text-[10px] text-on-surface-variant opacity-60">Lead QA Automation</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] text-on-tertiary-fixed-variant">CYPRESS/TS</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-dim shadow-[0_0_4px_#00deec]"></span>
+<span class="text-primary-dim text-[10px] font-bold">SUCCESS</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-bold text-on-surface">99.8%</td>
+</tr>
+<!-- Log Entry 2 -->
+<tr class="border-b border-outline-variant/10 hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-on-surface-variant">2023.09.28 09:15:44</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-on-surface font-bold group-hover:text-primary transition-colors">API_CONDUIT_STRESS_TEST</span>
+<span class="text-[10px] text-on-surface-variant opacity-60">Performance Engineering</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] text-on-tertiary-fixed-variant">K6/GOLANG</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-dim shadow-[0_0_4px_#00deec]"></span>
+<span class="text-primary-dim text-[10px] font-bold">DEPLOYED</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-bold text-on-surface">94.2%</td>
+</tr>
+<!-- Log Entry 3 -->
+<tr class="border-b border-outline-variant/10 hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-on-surface-variant">2023.08.05 18:30:12</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-on-surface font-bold group-hover:text-primary transition-colors">VOID_KERNEL_MIGRATION</span>
+<span class="text-[10px] text-on-surface-variant opacity-60">SDET Integration</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] text-on-tertiary-fixed-variant">PLAYWRIGHT</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_4px_#db71ff]"></span>
+<span class="text-secondary text-[10px] font-bold">STABLE</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-bold text-on-surface">100%</td>
+</tr>
+<!-- Log Entry 4 -->
+<tr class="border-b border-outline-variant/10 hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-on-surface-variant">2023.07.12 21:04:55</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-on-surface font-bold group-hover:text-primary transition-colors">QUANTUM_UI_AUDIT</span>
+<span class="text-[10px] text-on-surface-variant opacity-60">Visual Regression</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] text-on-tertiary-fixed-variant">APPLITOOLS</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-dim shadow-[0_0_4px_#00deec]"></span>
+<span class="text-primary-dim text-[10px] font-bold">SUCCESS</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-bold text-on-surface">88.5%</td>
+</tr>
+<!-- Log Entry 5 -->
+<tr class="border-b border-outline-variant/10 hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-on-surface-variant">2023.05.30 04:12:33</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="text-on-surface font-bold group-hover:text-primary transition-colors">GENESIS_PIPELINE_INIT</span>
+<span class="text-[10px] text-on-surface-variant opacity-60">CI/CD Orchestration</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container-highest px-2 py-1 rounded text-[10px] text-on-tertiary-fixed-variant">JENKINS/LUA</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-dim shadow-[0_0_4px_#00deec]"></span>
+<span class="text-primary-dim text-[10px] font-bold">DEPLOYED</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-bold text-on-surface">97.1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="bg-surface-container-lowest/80 px-6 py-4 flex items-center justify-between font-mono text-[10px] text-on-surface-variant">
+<div class="flex gap-4">
+<span>RECORDS_FOUND: 42</span>
+<span>PAGE: 01_OF_04</span>
+</div>
+<div class="flex gap-2">
+<button class="px-2 py-1 border border-outline-variant hover:border-primary hover:text-primary transition-colors">PREV</button>
+<button class="px-2 py-1 border border-outline-variant bg-primary/10 text-primary border-primary">01</button>
+<button class="px-2 py-1 border border-outline-variant hover:border-primary hover:text-primary transition-colors">02</button>
+<button class="px-2 py-1 border border-outline-variant hover:border-primary hover:text-primary transition-colors">NEXT</button>
+</div>
+</div>
+</div>
+<!-- Technical Metadata Bento Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel border border-cyan-500/10 p-6 rounded-lg relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 -mr-8 -mt-8 rotate-45 group-hover:bg-primary/10 transition-colors"></div>
+<div class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">SYSTEM_HEALTH</div>
+<div class="flex items-end gap-2 mb-4">
+<span class="text-3xl font-headline font-bold text-on-surface">99.9%</span>
+<span class="text-[10px] text-primary-dim font-mono pb-1">NOMINAL</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[99.9%] shadow-[0_0_8px_#8ff5ff]"></div>
+</div>
+</div>
+<div class="glass-panel border border-cyan-500/10 p-6 rounded-lg relative overflow-hidden group">
+<div class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">TEST_VELOCITY</div>
+<div class="flex items-end gap-2 mb-4">
+<span class="text-3xl font-headline font-bold text-on-surface">1.2k</span>
+<span class="text-[10px] text-secondary font-mono pb-1">OPS/SEC</span>
+</div>
+<div class="flex gap-1 h-8 items-end">
+<div class="w-full bg-secondary/20 h-1/2"></div>
+<div class="w-full bg-secondary/40 h-3/4"></div>
+<div class="w-full bg-secondary/60 h-2/3"></div>
+<div class="w-full bg-secondary/30 h-full"></div>
+<div class="w-full bg-secondary h-4/5"></div>
+</div>
+</div>
+<div class="glass-panel border border-cyan-500/10 p-6 rounded-lg relative overflow-hidden group">
+<div class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest mb-2">LAST_SYNC</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-mono text-[10px]">
+<span class="text-on-surface-variant">NODE_A (BERLIN)</span>
+<span class="text-primary-dim">0.4ms</span>
+</div>
+<div class="flex justify-between font-mono text-[10px]">
+<span class="text-on-surface-variant">NODE_B (TOKYO)</span>
+<span class="text-primary-dim">1.2ms</span>
+</div>
+<div class="flex justify-between font-mono text-[10px]">
+<span class="text-on-surface-variant">NODE_C (SF)</span>
+<span class="text-secondary">4.8ms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar Shell (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center py-3 px-2 bg-slate-950/90 backdrop-blur-lg z-50 rounded-t-xl border-t border-cyan-500/20 shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60 font-['JetBrains_Mono'] text-[10px]" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+            Terminal
+        </a>
+<a class="flex flex-col items-center justify-center text-cyan-400 scale-110 drop-shadow-[0_0_5px_rgba(0,240,255,0.5)] font-['JetBrains_Mono'] text-[10px]" href="#">
+<span class="material-symbols-outlined mb-1">receipt_long</span>
+            Logs
+        </a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60 font-['JetBrains_Mono'] text-[10px]" href="#">
+<span class="material-symbols-outlined mb-1">account_circle</span>
+            Bio
+        </a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60 font-['JetBrains_Mono'] text-[10px]" href="#">
+<span class="material-symbols-outlined mb-1">explore</span>
+            Map
+        </a>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none -z-10">
+<div class="absolute top-1/4 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 -left-20 w-96 h-96 bg-secondary/5 rounded-full blur-[120px]"></div>
+</div>
+</body></html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ORCHESTRATOR | Lasitha Wijenayake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0e0e13;
+            color: #f9f5fd;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .inner-glow-cyan-10 {
+            box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1);
+        }
+        .glass-module {
+            background: rgba(19, 19, 25, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .neon-border {
+            border: 1px solid rgba(143, 245, 255, 0.1);
+        }
+        .neon-border:hover {
+            border-color: rgba(143, 245, 255, 0.4);
+        }
+        .terminal-cursor::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#d1cfe9",
+                        "primary-fixed": "#00eefc",
+                        "background": "#0e0e13",
+                        "on-surface": "#f9f5fd",
+                        "tertiary-dim": "#d1cfe9",
+                        "surface-tint": "#8ff5ff",
+                        "surface-container-lowest": "#000000",
+                        "primary-container": "#00eefc",
+                        "error": "#ff716c",
+                        "on-tertiary-fixed-variant": "#58586e",
+                        "on-tertiary-container": "#4e4e64",
+                        "outline-variant": "#48474d",
+                        "on-primary-fixed": "#003f43",
+                        "on-tertiary-fixed": "#3c3c50",
+                        "surface-container-highest": "#25252d",
+                        "surface-bright": "#2c2b33",
+                        "primary-dim": "#00deec",
+                        "tertiary": "#efecff",
+                        "tertiary-container": "#dfddf8",
+                        "secondary-container": "#870eae",
+                        "on-primary-fixed-variant": "#005e64",
+                        "surface-container": "#19191f",
+                        "on-tertiary": "#57566c",
+                        "error-dim": "#d7383b",
+                        "on-primary-container": "#005359",
+                        "on-surface-variant": "#acaab1",
+                        "secondary-dim": "#db71ff",
+                        "on-secondary-fixed": "#590076",
+                        "secondary-fixed-dim": "#edacff",
+                        "inverse-primary": "#006a71",
+                        "on-secondary-fixed-variant": "#8509ac",
+                        "surface": "#0e0e13",
+                        "tertiary-fixed": "#dfddf8",
+                        "surface-container-high": "#1f1f26",
+                        "inverse-on-surface": "#55545b",
+                        "on-primary": "#005d63",
+                        "on-error-container": "#ffa8a3",
+                        "secondary": "#db71ff",
+                        "on-secondary": "#3a004e",
+                        "inverse-surface": "#fcf8ff",
+                        "surface-variant": "#25252d",
+                        "surface-dim": "#0e0e13",
+                        "primary-fixed-dim": "#00deec",
+                        "primary": "#8ff5ff",
+                        "outline": "#76747b",
+                        "error-container": "#9f0519",
+                        "surface-container-low": "#131319",
+                        "on-error": "#490006",
+                        "on-background": "#f9f5fd",
+                        "on-secondary-container": "#fad8ff",
+                        "secondary-fixed": "#f3c0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Space Grotesk"],
+                        "label": ["Space Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl border-b border-cyan-500/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] transition-all duration-300 ease-in-out">
+<nav class="flex justify-between items-center px-8 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-cyan-400 drop-shadow-[0_0_10px_rgba(0,240,255,0.5)] font-['Space_Grotesk']">ORCHESTRATOR</span>
+<div class="hidden md:flex gap-6 font-['Space_Grotesk'] tracking-tight">
+<a class="text-cyan-400 border-b-2 border-cyan-400 pb-1" href="#">Dashboard</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors" href="#">Test Logs</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors" href="#">Bio</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors" href="#">Map</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-2 px-3 py-1 bg-cyan-500/5 rounded-lg border border-cyan-500/10">
+<span class="material-symbols-outlined text-cyan-400 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-['JetBrains_Mono'] text-cyan-400 placeholder:text-cyan-900 w-48" placeholder="QUERY_SYSTEM..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:text-cyan-400 cursor-pointer">account_tree</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-cyan-400 cursor-pointer">settings</span>
+<img alt="Lasitha Wijenayake Profile" class="w-8 h-8 rounded-full ring-2 ring-cyan-500/30" data-alt="close-up portrait of a professional male software engineer with glasses in a tech-focused modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5Ta3VzD-6TUenmdtsXLt3rmNmX_bFA6MiHo12djgM5M1CRlJG8o6_azN048poa-pxlsDfCSpg1L3skGYWxAj4ZjiLzR6IUJ--JEa99WGAyRydycwlkPAew6NQzjKedoO7TkiLA-AYs1x9YPAbL5na7NyViVsIFW_OwFiIl5fBev-wv2PolxuZvRrh8cLqWcn6QlIxiTV8LSoIEkIvWxhXFTlVVYDo030oMv2YUUPx2LGaJWqZn2OBdWHWW3PZDae5p_iVpQTyGdRK"/>
+</div>
+</div>
+</nav>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-slate-950/40 backdrop-blur-lg border-r border-cyan-500/10 flex flex-col py-6 px-4 gap-8 z-40 hidden md:flex">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-cyan-500/10 rounded flex items-center justify-center border border-cyan-500/20">
+<span class="material-symbols-outlined text-cyan-400" data-weight="fill">terminal</span>
+</div>
+<div class="flex flex-col">
+<span class="text-cyan-400 font-bold font-['JetBrains_Mono'] text-xs tracking-widest uppercase">MISSION CONTROL</span>
+<span class="text-[10px] text-slate-500 font-['JetBrains_Mono']">Active Session: 0x8F92</span>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="bg-cyan-500/10 text-cyan-400 border-r-4 border-cyan-400 flex items-center gap-4 py-3 px-4 transition-transform duration-200 active:scale-95 font-['JetBrains_Mono'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span>Terminal</span>
+</a>
+<a class="text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50 flex items-center gap-4 py-3 px-4 transition-transform duration-200 active:scale-95 font-['JetBrains_Mono'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span>Pulse</span>
+</a>
+<a class="text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50 flex items-center gap-4 py-3 px-4 transition-transform duration-200 active:scale-95 font-['JetBrains_Mono'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span>Diagnostic</span>
+</a>
+<a class="text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50 flex items-center gap-4 py-3 px-4 transition-transform duration-200 active:scale-95 font-['JetBrains_Mono'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span>Nodes</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-cyan-500/10 pt-4">
+<a class="text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50 flex items-center gap-4 py-2 px-4 font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-sm">sensors</span>
+<span>System Status</span>
+</a>
+<a class="text-slate-500 hover:text-error-dim hover:bg-slate-900/50 flex items-center gap-4 py-2 px-4 font-['JetBrains_Mono'] text-[10px] uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-sm">power_settings_new</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 px-8 pb-12 min-h-screen">
+<!-- Hero Section -->
+<section class="mb-16 relative">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-['JetBrains_Mono'] text-xs text-primary tracking-[0.3em] uppercase">Status: Operating within nominal parameters</span>
+</div>
+<h1 class="text-6xl md:text-8xl font-headline font-bold text-on-surface tracking-tighter leading-none mb-6">
+                    Engineering <br/>
+<span class="text-primary terminal-cursor">Autonomous Stability</span>
+</h1>
+<p class="max-w-2xl text-on-surface-variant text-lg font-light leading-relaxed">
+                    Senior SDET specializing in scalable automation frameworks, AI-driven test strategies, and high-integrity CI/CD pipelines. Orchestrating quality at the speed of deployment.
+                </p>
+<div class="mt-8 flex gap-4">
+<button class="bg-primary text-on-primary font-bold px-8 py-3 rounded shadow-[0_0_15px_rgba(0,240,255,0.4)] hover:bg-primary-dim transition-all flex items-center gap-2">
+<span>INITIATE_PROJECT</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border border-outline-variant hover:border-primary text-on-surface px-8 py-3 rounded transition-all font-medium">
+                        VIEW_CORE_LOGS
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Mission Logs & Skill Matrix -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
+<!-- Skill Matrix (Holographic Sphere style) -->
+<div class="lg:col-span-1 glass-module neon-border rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline font-bold text-xl tracking-tight text-primary">SKILL_MATRIX</h3>
+<span class="material-symbols-outlined text-primary-dim">radar</span>
+</div>
+<!-- Proficiency Bars -->
+<div class="space-y-6 flex-grow">
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-['JetBrains_Mono'] text-on-surface-variant uppercase tracking-widest">
+<span>Automation Architecture</span>
+<span class="text-primary">98%</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[98%] shadow-[0_0_8px_rgba(0,240,255,0.6)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-['JetBrains_Mono'] text-on-surface-variant uppercase tracking-widest">
+<span>AI / ML Testing</span>
+<span class="text-primary">85%</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[85%] shadow-[0_0_8px_rgba(0,240,255,0.6)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-['JetBrains_Mono'] text-on-surface-variant uppercase tracking-widest">
+<span>DevOps Integration</span>
+<span class="text-primary">92%</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[92%] shadow-[0_0_8px_rgba(0,240,255,0.6)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-['JetBrains_Mono'] text-on-surface-variant uppercase tracking-widest">
+<span>Distributed Systems</span>
+<span class="text-primary">78%</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[78%] shadow-[0_0_8px_rgba(0,240,255,0.6)]"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/10">
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-surface-container-low p-2 rounded text-center border border-outline-variant/20">
+<div class="text-primary-fixed font-bold text-lg leading-none">Cypress</div>
+<div class="text-[8px] text-on-surface-variant mt-1 uppercase">Expert</div>
+</div>
+<div class="bg-surface-container-low p-2 rounded text-center border border-outline-variant/20">
+<div class="text-primary-fixed font-bold text-lg leading-none">Jenkins</div>
+<div class="text-[8px] text-on-surface-variant mt-1 uppercase">Expert</div>
+</div>
+<div class="bg-surface-container-low p-2 rounded text-center border border-outline-variant/20">
+<div class="text-primary-fixed font-bold text-lg leading-none">PyTest</div>
+<div class="text-[8px] text-on-surface-variant mt-1 uppercase">Advanced</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Execution Pipeline -->
+<div class="lg:col-span-2 glass-module neon-border rounded-xl p-6">
+<div class="flex justify-between items-center mb-8">
+<div class="flex flex-col">
+<h3 class="font-headline font-bold text-xl tracking-tight text-on-surface">EXECUTION_PIPELINE</h3>
+<span class="text-[10px] font-['JetBrains_Mono'] text-on-surface-variant">NODE: US-EAST-01 // RUN: 4492</span>
+</div>
+<div class="px-3 py-1 bg-success-container/10 border border-primary/20 rounded flex items-center gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_5px_#8ff5ff]"></div>
+<span class="text-[10px] font-['JetBrains_Mono'] text-primary uppercase">All Systems Green</span>
+</div>
+</div>
+<!-- Pipeline Visualization -->
+<div class="relative flex flex-col md:flex-row justify-between items-center gap-4 py-8">
+<!-- Flow Line -->
+<div class="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-primary/5 via-primary/40 to-primary/5 hidden md:block"></div>
+<!-- Step 1 -->
+<div class="relative z-10 group cursor-help">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest border border-primary/20 flex items-center justify-center group-hover:border-primary transition-all shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-primary">source</span>
+</div>
+<div class="mt-3 text-center">
+<div class="text-[10px] font-['JetBrains_Mono'] text-on-surface">COMMIT</div>
+<div class="text-[8px] text-on-surface-variant">GH_ACTION_TRIGGERED</div>
+</div>
+</div>
+<div class="md:hidden w-px h-8 bg-primary/20"></div>
+<!-- Step 2 -->
+<div class="relative z-10 group cursor-help">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest border border-primary/20 flex items-center justify-center group-hover:border-primary transition-all shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-primary">build</span>
+</div>
+<div class="mt-3 text-center">
+<div class="text-[10px] font-['JetBrains_Mono'] text-on-surface">BUILD</div>
+<div class="text-[8px] text-on-surface-variant">DOCKER_IMAGE_LATEST</div>
+</div>
+</div>
+<div class="md:hidden w-px h-8 bg-primary/20"></div>
+<!-- Step 3 -->
+<div class="relative z-10 group cursor-help">
+<div class="w-20 h-20 -mt-2 rounded-lg bg-primary/10 border-2 border-primary/40 flex items-center justify-center group-hover:border-primary transition-all shadow-[0_0_30px_rgba(143,245,255,0.2)]">
+<span class="material-symbols-outlined text-primary text-3xl">play_circle</span>
+</div>
+<div class="mt-3 text-center">
+<div class="text-[10px] font-['JetBrains_Mono'] text-primary font-bold">AUTOMATION</div>
+<div class="text-[8px] text-primary/60">CYPRESS_PARALLEL_SHARD</div>
+</div>
+</div>
+<div class="md:hidden w-px h-8 bg-primary/20"></div>
+<!-- Step 4 -->
+<div class="relative z-10 group cursor-help">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest border border-primary/20 flex items-center justify-center group-hover:border-primary transition-all shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="mt-3 text-center">
+<div class="text-[10px] font-['JetBrains_Mono'] text-on-surface">REPORT</div>
+<div class="text-[8px] text-on-surface-variant">ALLURE_UPLOADED</div>
+</div>
+</div>
+</div>
+<!-- Detailed Metrics -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/10">
+<div class="text-[8px] font-['JetBrains_Mono'] text-on-surface-variant uppercase mb-1">Pass Rate</div>
+<div class="text-2xl font-headline font-bold text-on-surface">99.4%</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/10">
+<div class="text-[8px] font-['JetBrains_Mono'] text-on-surface-variant uppercase mb-1">Execution</div>
+<div class="text-2xl font-headline font-bold text-on-surface">14m 2s</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/10">
+<div class="text-[8px] font-['JetBrains_Mono'] text-on-surface-variant uppercase mb-1">Stability</div>
+<div class="text-2xl font-headline font-bold text-on-surface">High</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/10">
+<div class="text-[8px] font-['JetBrains_Mono'] text-on-surface-variant uppercase mb-1">Cost Efficiency</div>
+<div class="text-2xl font-headline font-bold text-on-surface">A+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mission Logs (Articles) -->
+<section class="mb-16">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-3xl font-headline font-bold tracking-tight text-on-surface">MISSION_LOGS</h2>
+<p class="text-on-surface-variant text-sm font-['JetBrains_Mono']">Dispatches from the automation frontier</p>
+</div>
+<a class="text-primary text-xs font-bold uppercase tracking-widest flex items-center gap-2 group" href="#">
+                    View Archive <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Log Card 1 -->
+<article class="group glass-module rounded-xl overflow-hidden border border-outline-variant/20 hover:border-primary/40 transition-all">
+<div class="relative h-48 overflow-hidden">
+<img alt="Cypress Real Events" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" data-alt="high-tech computer screen displaying complex code and data visualizations with a blue and cyan digital glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDky4Po-H-xt6vId1XLPeqbyqvTJH1QKk19ChODXBgAX6GNQC4Z_Cj2cgczHWZRStKTY07CvEUtkxEwcBxCL8UcjeDUfCafnBlrRNxAM5EJzkSvksJzbsrvy0ewrWzpNzW80krA6SCnc6U0EHpKah_8-IOIDBQbacXTsJZOdSW66TutsPDZbx9JUqhWTNyH1wSeCZi_lZvG8QTdnuOn4yiiVyGhyELQFb09CBbI_KV_zr1tVlWRAYWKTfvfuKC9JSDFGwC6OdkXZwLs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="bg-primary/20 backdrop-blur-md text-primary text-[8px] px-2 py-0.5 rounded border border-primary/30 font-['JetBrains_Mono']">ARTICLE_01</span>
+<span class="bg-secondary/20 backdrop-blur-md text-secondary text-[8px] px-2 py-0.5 rounded border border-secondary/30 font-['JetBrains_Mono']">CYPRESS</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-xl font-headline font-bold text-on-surface group-hover:text-primary transition-colors mb-3">Cypress Real Events: Simulating Native Interaction</h4>
+<p class="text-on-surface-variant text-sm line-clamp-2 font-light mb-4">Deep dive into mimicking user behavior with native events for high-fidelity frontend testing.</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<img alt="Author" class="w-5 h-5 rounded-full" data-alt="close-up portrait of a professional male software engineer with glasses in a tech-focused modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhEEnkz7fCjU5l1mB8xZEsDWNal2dfoCbCYWp5Tyb23UHh-BEZJLviWzaL5EFqwBW_Te2SvQxCvojENK5BpFqilRe6eZ3nbR4S6hbc1bILFcbMnZFJML8RMwWUy00gFTBs7Pnncx17VHHJ619m9savxuZmf29-gQgoM4LYBe2fB9UHFJhWD_il_EI7mFO3tEyqbaTJCah_ygYAB46-Jv1ZenN5U2rXs8D-k8UCfzRdSDJpCEll65LYw1lX6u_axfbXoZvB_9SylNyr"/>
+<span class="text-[10px] text-on-surface font-medium">L. Wijenayake</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-['JetBrains_Mono']">04.MAY.2024</span>
+</div>
+</div>
+</article>
+<!-- Log Card 2 -->
+<article class="group glass-module rounded-xl overflow-hidden border border-outline-variant/20 hover:border-primary/40 transition-all">
+<div class="relative h-48 overflow-hidden">
+<img alt="Test Automation with AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" data-alt="abstract artistic representation of artificial intelligence neural networks glowing in vibrant cyan and magenta lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJXyOdX-uAloEo3naLVn4xLe7afPf5fTZ03Y9GjiPr_kay-zVKcECAA0GTAkCzeszemF-OxoW1dF3xS17_4jp9TV0AXysZa_whowch_Dqg-GCVmTITJgwgm_AOZL6hlziSHBjXvQFGz75BIqgyc1tVttJExht3d5J_qw_CuzfJjyZYE3fp8Ka42PLgJOsjlQikTwVRantlS8aHHojoakgHHs_7-U8MJjx-Kl38ZYOA0WWVhmLS-2gDEensDXSEYLf_w1_Way8KnzXu"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="bg-primary/20 backdrop-blur-md text-primary text-[8px] px-2 py-0.5 rounded border border-primary/30 font-['JetBrains_Mono']">ARTICLE_02</span>
+<span class="bg-secondary/20 backdrop-blur-md text-secondary text-[8px] px-2 py-0.5 rounded border border-secondary/30 font-['JetBrains_Mono']">AI_TESTING</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-xl font-headline font-bold text-on-surface group-hover:text-primary transition-colors mb-3">Test Automation with AI: The Next Frontier</h4>
+<p class="text-on-surface-variant text-sm line-clamp-2 font-light mb-4">Leveraging Large Language Models for self-healing tests and synthetic data generation.</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<img alt="Author" class="w-5 h-5 rounded-full" data-alt="close-up portrait of a professional male software engineer with glasses in a tech-focused modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDACYhWVJ3Z0jwSCVw5Ky4kwHfWSzDhjNTl2BXITRwydXfxKdpQ6vVCw5CyQGe2beHRjdLHsx1Y58cu7_agbjDCwIuzBu5YxUjQT95sFDaT50xAU4lqLd8R3_E3ZxXS2GOVQZr-k92lblIo06deqdGBpDpEX-KvxmHh3zA_oR4wSdsORSzLYUkcQ-QN1qD1fWiC1VchbYxWCMyooqSjoQYYyhBxFxOs5FLRtY30LEvl1R9HFJ2DGU_D4vMzY99aI3K-36efQrVnGq9C"/>
+<span class="text-[10px] text-on-surface font-medium">L. Wijenayake</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-['JetBrains_Mono']">12.APR.2024</span>
+</div>
+</div>
+</article>
+<!-- Log Card 3 -->
+<article class="group glass-module rounded-xl overflow-hidden border border-outline-variant/20 hover:border-primary/40 transition-all">
+<div class="relative h-48 overflow-hidden">
+<img alt="Quality Metrics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" data-alt="futuristic data dashboard showing financial and technical graphs with glowing blue lines and dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSakW6L9pEodvwlandgjaoN8z8q8FrqRXUS5egc6avznWFXoSoBI96fWEy0EUn5hAVgxw4ZQQPXjWZXmpcTTuEIUa6m4FDw1BYW43gy83K8IMHYZ7WgqPbFot0MSRwdxaSP0K2dcUFTn0EbhTlAdop0JKpmu9zqsW0ALZLVnD4pZXyQ-AA7_GhEWWV8w0H3OXCAjM8ZD0y2Axns2Myd0Ks2OoRppFWG5gkVv5Vp0QPiZ8r8M1hEmJZkehlvfCwySiLKshqPIyM3C7R"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="bg-primary/20 backdrop-blur-md text-primary text-[8px] px-2 py-0.5 rounded border border-primary/30 font-['JetBrains_Mono']">ARTICLE_03</span>
+<span class="bg-secondary/20 backdrop-blur-md text-secondary text-[8px] px-2 py-0.5 rounded border border-secondary/30 font-['JetBrains_Mono']">METRICS</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="text-xl font-headline font-bold text-on-surface group-hover:text-primary transition-colors mb-3">Defining Quality: Beyond Pass/Fail Rates</h4>
+<p class="text-on-surface-variant text-sm line-clamp-2 font-light mb-4">Establishing KPIs that actually reflect business value and software health in production.</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<img alt="Author" class="w-5 h-5 rounded-full" data-alt="close-up portrait of a professional male software engineer with glasses in a tech-focused modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo1W-ylDy38GuTHn0nHirwu2pQzzx8pji-gr86vAGVdtdI24Ih4RycJOD6RQeq6-buGC2GHVfRMRbhFCGUFkg72duhihJw2JtyoVy2hSU9qDH3TYtb9O-YHsvUSdsKMXYgYQ5FlcwkFVG3tIouN4ejfjqIE-4JxTHVBjjczoYuN_AEbausOXhXqDGwNiNAbX_0MP0M0z2hKQ83dihn_wO-cfJI1voPqSj7kxB9HKp49W3rByB5cXew73VmX4tjYGJHb7_h9F_XiIIq"/>
+<span class="text-[10px] text-on-surface font-medium">L. Wijenayake</span>
+</div>
+<span class="text-[10px] text-on-surface-variant font-['JetBrains_Mono']">28.FEB.2024</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Ecosystem References -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+<div class="glass-module neon-border rounded-xl p-8 flex items-center justify-between group hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 bg-on-surface/5 rounded-full flex items-center justify-center border border-on-surface/10 group-hover:border-primary transition-all">
+<svg class="w-8 h-8 fill-on-surface" viewbox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path></svg>
+</div>
+<div>
+<h4 class="text-2xl font-headline font-bold text-on-surface">GITHUB_REPOS</h4>
+<p class="text-on-surface-variant text-sm font-light">OSS Projects &amp; CI/CD Templates</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-4xl text-on-surface/20 group-hover:text-primary transition-colors">open_in_new</span>
+</div>
+<div class="glass-module neon-border rounded-xl p-8 flex items-center justify-between group hover:bg-surface-container-high transition-all">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 bg-on-surface/5 rounded-full flex items-center justify-center border border-on-surface/10 group-hover:border-primary transition-all">
+<svg class="w-8 h-8 fill-on-surface" viewbox="0 0 24 24"><path d="M0 7.334v8h6.666v-4.667h6.667v4.667h10.667v-8H0zm6.666 0v2.667H10V7.334H6.666z"></path></svg>
+</div>
+<div>
+<h4 class="text-2xl font-headline font-bold text-on-surface">NPM_PACKAGES</h4>
+<p class="text-on-surface-variant text-sm font-light">Custom Test Utilities &amp; Plugins</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-4xl text-on-surface/20 group-hover:text-primary transition-colors">open_in_new</span>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="md:ml-64 bg-surface-container-lowest border-t border-cyan-500/10 p-8">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-2">
+<div class="flex items-center gap-2 mb-6">
+<span class="text-xl font-bold tracking-tighter text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.3)]">ORCHESTRATOR</span>
+<span class="text-[10px] font-['JetBrains_Mono'] text-slate-500 px-2 py-0.5 border border-slate-800 rounded">v4.4.2-stable</span>
+</div>
+<p class="text-slate-400 text-sm font-light leading-relaxed max-w-sm">
+                    Design &amp; development of autonomous testing ecosystems. Engineering high-integrity software delivery pipelines for the modern enterprise.
+                </p>
+</div>
+<div>
+<h5 class="text-xs font-bold text-cyan-400 tracking-[0.2em] uppercase mb-6 font-['JetBrains_Mono']">Network</h5>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-cyan-400 text-sm transition-colors font-['JetBrains_Mono'] uppercase tracking-wider text-[11px]" href="#">LinkedIn_Connection</a></li>
+<li><a class="text-slate-500 hover:text-cyan-400 text-sm transition-colors font-['JetBrains_Mono'] uppercase tracking-wider text-[11px]" href="#">Medium_Publications</a></li>
+<li><a class="text-slate-500 hover:text-cyan-400 text-sm transition-colors font-['JetBrains_Mono'] uppercase tracking-wider text-[11px]" href="#">GitHub_Core</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-xs font-bold text-cyan-400 tracking-[0.2em] uppercase mb-6 font-['JetBrains_Mono']">System_Status</h5>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></div>
+<span class="text-[10px] font-['JetBrains_Mono'] text-slate-400 uppercase">Core_Modules: Nominal</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></div>
+<span class="text-[10px] font-['JetBrains_Mono'] text-slate-400 uppercase">API_Gateway: Online</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></div>
+<span class="text-[10px] font-['JetBrains_Mono'] text-slate-400 uppercase">Secure_Link: Verified</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-[10px] font-['JetBrains_Mono'] text-slate-600 uppercase tracking-widest">© 2024 Lasitha Wijenayake // Senior SDET Architecture</span>
+<div class="flex gap-8">
+<a class="text-[10px] font-['JetBrains_Mono'] text-slate-600 hover:text-cyan-400 transition-colors uppercase tracking-widest" href="#">Privacy_Protocol</a>
+<a class="text-[10px] font-['JetBrains_Mono'] text-slate-600 hover:text-cyan-400 transition-colors uppercase tracking-widest" href="#">System_Log</a>
+</div>
+</div>
+</footer>
+</body></html>

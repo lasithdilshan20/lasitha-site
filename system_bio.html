@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#3c3c50",
+                        "on-surface-variant": "#acaab1",
+                        "on-secondary-container": "#fad8ff",
+                        "on-background": "#f9f5fd",
+                        "error": "#ff716c",
+                        "primary": "#8ff5ff",
+                        "primary-dim": "#00deec",
+                        "secondary-fixed-dim": "#edacff",
+                        "tertiary": "#efecff",
+                        "on-primary-fixed": "#003f43",
+                        "inverse-primary": "#006a71",
+                        "inverse-on-surface": "#55545b",
+                        "on-primary-container": "#005359",
+                        "tertiary-container": "#dfddf8",
+                        "surface-container-low": "#131319",
+                        "error-container": "#9f0519",
+                        "primary-container": "#00eefc",
+                        "surface-container": "#19191f",
+                        "surface": "#0e0e13",
+                        "error-dim": "#d7383b",
+                        "surface-container-lowest": "#000000",
+                        "surface-dim": "#0e0e13",
+                        "on-primary": "#005d63",
+                        "background": "#0e0e13",
+                        "on-tertiary-fixed-variant": "#58586e",
+                        "surface-bright": "#2c2b33",
+                        "on-secondary-fixed-variant": "#8509ac",
+                        "outline-variant": "#48474d",
+                        "on-tertiary-container": "#4e4e64",
+                        "surface-tint": "#8ff5ff",
+                        "tertiary-fixed-dim": "#d1cfe9",
+                        "surface-container-high": "#1f1f26",
+                        "on-secondary": "#3a004e",
+                        "surface-variant": "#25252d",
+                        "secondary-dim": "#db71ff",
+                        "on-surface": "#f9f5fd",
+                        "on-error": "#490006",
+                        "primary-fixed": "#00eefc",
+                        "on-tertiary": "#57566c",
+                        "tertiary-fixed": "#dfddf8",
+                        "secondary-fixed": "#f3c0ff",
+                        "surface-container-highest": "#25252d",
+                        "primary-fixed-dim": "#00deec",
+                        "tertiary-dim": "#d1cfe9",
+                        "on-primary-fixed-variant": "#005e64",
+                        "on-error-container": "#ffa8a3",
+                        "secondary-container": "#870eae",
+                        "outline": "#76747b",
+                        "inverse-surface": "#fcf8ff",
+                        "secondary": "#db71ff",
+                        "on-secondary-fixed": "#590076"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Space Grotesk"],
+                        "label": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .scan-line {
+            background: linear-gradient(to bottom, transparent 50%, rgba(143, 245, 255, 0.05) 50.5%, transparent 51%);
+            background-size: 100% 4px;
+        }
+        .blueprint-lines {
+            background-image: 
+                linear-gradient(rgba(143, 245, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(143, 245, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 selection:text-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-cyan-500/10 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-2">
+<span class="text-2xl font-bold tracking-tighter text-cyan-400 drop-shadow-[0_0_8px_rgba(0,240,255,0.4)] font-['Space_Grotesk']">ORCHESTRATOR</span>
+</div>
+<div class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] tracking-tight">
+<a class="text-slate-400 font-medium hover:text-cyan-200 hover:bg-white/5 transition-all" href="#">Terminal</a>
+<a class="text-slate-400 font-medium hover:text-cyan-200 hover:bg-white/5 transition-all" href="#">Test Logs</a>
+<a class="text-cyan-400 font-bold border-b-2 border-cyan-400 hover:text-cyan-200 hover:bg-white/5 transition-all" href="#">System Bio</a>
+<a class="text-slate-400 font-medium hover:text-cyan-200 hover:bg-white/5 transition-all" href="#">Station Map</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:text-cyan-400 cursor-pointer transition-all" data-icon="terminal">terminal</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-cyan-400 cursor-pointer transition-all" data-icon="settings">settings</span>
+<img alt="Engineer Avatar" class="w-8 h-8 rounded-full border border-cyan-500/30" data-alt="high-tech cybernetic avatar portrait with glowing blue ocular implants and circuit board patterns on skin, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZm5K_zmo65I9PafIdXFB5XXd2PYom3jjkdrkL2ipqjVlAuglyEYbFYAVs4CsH1y4qjai6ZX4Q0gtYgeOtEr1EilKiY2Z5fuXHHsGjNek_jFZ05EFywFsaeKHfSmged5Zg0FIUF77a9mKxzSln0bjHwFvSJDkDVb31H4jqMgBFY8W9Ftty7YdmzklT1deeJLRcvmKUywGN8SjpgyweekZQ_4c7W3n-ddhlXks57PrKZZBRqrWymaYtWr1cCnvMFsJhdUahRY8Oxiqb"/>
+</div>
+</nav>
+<div class="flex min-h-screen pt-16">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-full sticky left-0 top-16 h-[calc(100vh-64px)] w-64 border-r border-cyan-500/10 bg-slate-950/80 backdrop-blur-2xl shadow-[20px_0_40px_rgba(0,240,255,0.02)]">
+<div class="p-6">
+<h2 class="text-cyan-400 font-['Space_Grotesk'] font-black tracking-tighter text-lg">ORCHESTRATOR</h2>
+<p class="font-['JetBrains_Mono'] text-[10px] text-slate-500 tracking-[0.2em]">V1.0.4-STABLE</p>
+</div>
+<nav class="flex-1 px-2 py-4 space-y-1 font-['JetBrains_Mono'] text-xs uppercase tracking-widest">
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="dashboard">dashboard</span> Terminal
+                </a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="list_alt">list_alt</span> Test Logs
+                </a>
+<a class="bg-cyan-500/10 text-cyan-400 border-r-2 border-cyan-400 flex items-center gap-3 px-4 py-3 active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="psychology">psychology</span> System Bio
+                </a>
+<a class="text-slate-500 flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/5 hover:text-cyan-200 transition-all" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="hub">hub</span> Station Map
+                </a>
+</nav>
+<div class="p-4">
+<button class="w-full py-3 bg-cyan-500 text-slate-950 font-['JetBrains_Mono'] text-xs font-bold tracking-widest shadow-[0_0_15px_rgba(0,240,255,0.4)] active:scale-95 transition-all">
+                    RUN_DIAGNOSTICS
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 relative blueprint-lines scan-line overflow-x-hidden">
+<div class="max-w-7xl mx-auto p-6 md:p-12 space-y-12 pb-32">
+<!-- Hero Profile Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Bio Scan Image -->
+<div class="lg:col-span-4 relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 to-primary/20 blur opacity-75"></div>
+<div class="relative aspect-square bg-surface-container overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover mix-blend-luminosity opacity-80 group-hover:scale-105 transition-transform duration-700" data-alt="dramatic portrait of a male engineer in futuristic apparel, low-key lighting with sharp cyan highlights, professional dossier aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgEKS0x258s1FLwmHa1gnho3vuT1jG5z4G2IHkkMRQhuNLRrEqATJyJA9mDn2crQzkUJY4chW0VeOV1163IOpOHfHsV25iciTLIgT51mO26VkbWJI9Oe2TSPxiJJ7BhxLKlHduk2Xalze8V2TKlLuU0VZ4bN2SLqEt6KjMlMOU3gro0x7gRzp2gJfZy9XyiM_nw2wTTUutUVOY5o8CdeMyjznZiMgqW6hXW56XtRVyhQEYY637_3C3kcGHB30D6uMiRiTF0jfZf592"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<!-- Scan Overlays -->
+<div class="absolute top-4 left-4 font-['JetBrains_Mono'] text-[10px] text-primary/60">
+<div>OBJ_REF: TEST_ENG_01</div>
+<div>LOC: 37.7749° N, 122.4194° W</div>
+</div>
+<div class="absolute bottom-4 right-4">
+<div class="w-3 h-3 bg-primary rounded-full animate-pulse shadow-[0_0_10px_rgba(143,245,255,1)]"></div>
+</div>
+</div>
+</div>
+<!-- Narrative Bio -->
+<div class="lg:col-span-8 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-[10px] font-['JetBrains_Mono'] uppercase tracking-widest">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span> 
+                            Identity Verified // Bio-Signature Active
+                        </div>
+<h1 class="text-5xl md:text-7xl font-headline font-bold tracking-tighter text-on-surface">
+                            SYSTEM <span class="text-primary">BIO</span>
+</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 font-body text-on-surface-variant leading-relaxed text-lg">
+<p>
+                                Specializing in the architecture of unbreakable test ecosystems. I treat codebases as living organisms, developing autonomous diagnostic frameworks that evolve alongside the product. My mission is the total elimination of technical entropy.
+                            </p>
+<p>
+                                Bridging the gap between creative fluidly and machine-like precision. With a background in heavy computational logic and human-centric UI design, I orchestrate testing pipelines that provide absolute visibility into system health.
+                            </p>
+</div>
+<div class="pt-4 flex flex-wrap gap-4 font-['JetBrains_Mono'] text-xs">
+<div class="px-4 py-2 border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors cursor-default">
+<span class="text-primary">ROLE:</span> SR_SDET
+                            </div>
+<div class="px-4 py-2 border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors cursor-default">
+<span class="text-primary">EXP:</span> 8_YEARS
+                            </div>
+<div class="px-4 py-2 border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary transition-colors cursor-default">
+<span class="text-primary">STK:</span> PYTHON_TS_GO
+                            </div>
+</div>
+</div>
+</section>
+<!-- Competencies & Skills Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+<!-- Skills Progress Module -->
+<div class="md:col-span-2 lg:col-span-2 bg-surface-container-low/60 backdrop-blur-md p-8 border border-primary/5 space-y-8">
+<h3 class="font-['JetBrains_Mono'] text-xs text-primary uppercase tracking-[0.3em]">Core_Neural_Matrix</h3>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between font-['JetBrains_Mono'] text-[10px] uppercase">
+<span class="text-on-surface">Automation_Logic</span>
+<span class="text-primary">98%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-dim to-primary w-[98%] shadow-[0_0_10px_rgba(0,240,255,0.5)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-['JetBrains_Mono'] text-[10px] uppercase">
+<span class="text-on-surface">Distributed_Systems</span>
+<span class="text-primary">85%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-dim to-primary w-[85%] shadow-[0_0_10px_rgba(0,240,255,0.5)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-['JetBrains_Mono'] text-[10px] uppercase">
+<span class="text-on-surface">Predictive_Analytics</span>
+<span class="text-primary">72%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-dim to-primary w-[72%] shadow-[0_0_10px_rgba(0,240,255,0.5)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-['JetBrains_Mono'] text-[10px] uppercase">
+<span class="text-on-surface">Interface_Optimization</span>
+<span class="text-primary">90%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-dim to-primary w-[90%] shadow-[0_0_10px_rgba(0,240,255,0.5)]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tech Radar -->
+<div class="bg-surface-container-high/60 backdrop-blur-md p-8 border border-primary/5 flex flex-col justify-center items-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="w-full h-full border border-primary rounded-full scale-150"></div>
+<div class="w-full h-full border border-primary rounded-full scale-100"></div>
+<div class="w-full h-full border border-primary rounded-full scale-50"></div>
+</div>
+<h3 class="font-['JetBrains_Mono'] text-[10px] text-primary uppercase tracking-[0.3em] mb-4 text-center">Tech_Stack_Integrity</h3>
+<div class="relative z-10 grid grid-cols-2 gap-4">
+<span class="px-2 py-1 bg-surface text-[10px] border border-outline-variant font-['JetBrains_Mono'] text-center">PLAYWRIGHT</span>
+<span class="px-2 py-1 bg-surface text-[10px] border border-outline-variant font-['JetBrains_Mono'] text-center">DOCKER</span>
+<span class="px-2 py-1 bg-surface text-[10px] border border-outline-variant font-['JetBrains_Mono'] text-center">KUBERNETES</span>
+<span class="px-2 py-1 bg-surface text-[10px] border border-outline-variant font-['JetBrains_Mono'] text-center">JENKINS</span>
+<span class="px-2 py-1 bg-surface text-[10px] border border-outline-variant font-['JetBrains_Mono'] text-center">AWS</span>
+<span class="px-2 py-1 bg-surface text-[10px] border border-outline-variant font-['JetBrains_Mono'] text-center">POSTGRES</span>
+</div>
+</div>
+<!-- System Pulse -->
+<div class="bg-surface-container-lowest border border-primary/20 p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-ping"></div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-on-surface uppercase">Live_Telemetry</span>
+</div>
+<p class="font-['JetBrains_Mono'] text-[10px] text-on-surface-variant leading-tight">
+                                HEART_RATE: 72bpm<br/>
+                                CORTEX_LOAD: 42%<br/>
+                                LATENCY: 14ms
+                            </p>
+</div>
+<div class="h-16 w-full bg-surface-variant/20 relative overflow-hidden flex items-end">
+<!-- Visual Waveform Simulation -->
+<div class="flex items-end gap-1 w-full h-full">
+<div class="bg-primary/40 w-full h-[20%]"></div>
+<div class="bg-primary/40 w-full h-[45%]"></div>
+<div class="bg-primary/40 w-full h-[30%]"></div>
+<div class="bg-primary/40 w-full h-[60%]"></div>
+<div class="bg-primary/40 w-full h-[85%]"></div>
+<div class="bg-primary/40 w-full h-[40%]"></div>
+<div class="bg-primary/40 w-full h-[25%]"></div>
+<div class="bg-primary/40 w-full h-[55%]"></div>
+</div>
+</div>
+</div>
+<!-- Core Competencies Detailed -->
+<div class="lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-low border-l-2 border-primary p-6 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="precision_manufacturing">precision_manufacturing</span>
+<h4 class="font-headline font-bold text-on-surface mb-1">Scale_Testing</h4>
+<p class="text-xs text-on-surface-variant font-body">Architecting frameworks that handle 1M+ concurrent virtual users without drift.</p>
+</div>
+<div class="bg-surface-container-low border-l-2 border-primary p-6 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="security">security</span>
+<h4 class="font-headline font-bold text-on-surface mb-1">Vulnerability_Scan</h4>
+<p class="text-xs text-on-surface-variant font-body">Integrating security probes directly into the CI/CD pipeline for real-time hardening.</p>
+</div>
+<div class="bg-surface-container-low border-l-2 border-primary p-6 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="speed">speed</span>
+<h4 class="font-headline font-bold text-on-surface mb-1">Engine_Speed</h4>
+<p class="text-xs text-on-surface-variant font-body">Refactoring legacy test suites to reduce execution time by an average of 65%.</p>
+</div>
+<div class="bg-surface-container-low border-l-2 border-primary p-6 hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="analytics">analytics</span>
+<h4 class="font-headline font-bold text-on-surface mb-1">Visual_Diff</h4>
+<p class="text-xs text-on-surface-variant font-body">Implementing pixel-perfect visual regression testing using AI-powered heuristics.</p>
+</div>
+</div>
+</section>
+<!-- Spec Sheet Section -->
+<section class="border-t border-primary/10 pt-12">
+<div class="flex items-center gap-4 mb-8">
+<h2 class="text-3xl font-headline font-bold text-on-surface tracking-tight uppercase">Technical_Specifications</h2>
+<div class="h-px bg-primary/20 flex-1"></div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-primary">DOC_ID: 882-XJ</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-8 font-['JetBrains_Mono']">
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Operating_System</span>
+<span class="text-xs text-primary">ARCH_LINUX_CUSTOM</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Neural_Link</span>
+<span class="text-xs text-primary">V8_TURBOFAN</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Input_Preference</span>
+<span class="text-xs text-primary">MODAL_VIM</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Primary_Language</span>
+<span class="text-xs text-primary">PYTHON_3.12</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Secondary_Language</span>
+<span class="text-xs text-primary">TYPESCRIPT</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Tertiary_Language</span>
+<span class="text-xs text-primary">RUST_WASM</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Framework_A</span>
+<span class="text-xs text-primary">PYTEST_ELITE</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Framework_B</span>
+<span class="text-xs text-primary">CYPRESS_ULTRA</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<span class="text-[10px] text-on-surface-variant uppercase">Cloud_Array</span>
+<span class="text-xs text-primary">MULTI_CLOUD_DIST</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center py-3 px-2 bg-slate-950/90 backdrop-blur-lg z-50 rounded-t-xl border-t border-cyan-500/20 shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['JetBrains_Mono'] text-[10px]">Terminal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-['JetBrains_Mono'] text-[10px]">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-cyan-400 scale-110 drop-shadow-[0_0_5px_rgba(0,240,255,0.5)]" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="font-['JetBrains_Mono'] text-[10px]">Bio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-60" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-['JetBrains_Mono'] text-[10px]">Map</span>
+</a>
+</nav>
+</body></html>

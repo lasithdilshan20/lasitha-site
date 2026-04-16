@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ORCHESTRATOR | Test Logs - Lasitha Wijenayake</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#d1cfe9",
+                        "primary-fixed": "#00eefc",
+                        "background": "#0e0e13",
+                        "on-surface": "#f9f5fd",
+                        "tertiary-dim": "#d1cfe9",
+                        "surface-tint": "#8ff5ff",
+                        "surface-container-lowest": "#000000",
+                        "primary-container": "#00eefc",
+                        "error": "#ff716c",
+                        "on-tertiary-fixed-variant": "#58586e",
+                        "on-tertiary-container": "#4e4e64",
+                        "outline-variant": "#48474d",
+                        "on-primary-fixed": "#003f43",
+                        "on-tertiary-fixed": "#3c3c50",
+                        "surface-container-highest": "#25252d",
+                        "surface-bright": "#2c2b33",
+                        "primary-dim": "#00deec",
+                        "tertiary": "#efecff",
+                        "tertiary-container": "#dfddf8",
+                        "secondary-container": "#870eae",
+                        "on-primary-fixed-variant": "#005e64",
+                        "surface-container": "#19191f",
+                        "on-tertiary": "#57566c",
+                        "error-dim": "#d7383b",
+                        "on-primary-container": "#005359",
+                        "on-surface-variant": "#acaab1",
+                        "secondary-dim": "#db71ff",
+                        "on-secondary-fixed": "#590076",
+                        "secondary-fixed-dim": "#edacff",
+                        "inverse-primary": "#006a71",
+                        "on-secondary-fixed-variant": "#8509ac",
+                        "surface": "#0e0e13",
+                        "tertiary-fixed": "#dfddf8",
+                        "surface-container-high": "#1f1f26",
+                        "inverse-on-surface": "#55545b",
+                        "on-primary": "#005d63",
+                        "on-error-container": "#ffa8a3",
+                        "secondary": "#db71ff",
+                        "on-secondary": "#3a004e",
+                        "inverse-surface": "#fcf8ff",
+                        "surface-variant": "#25252d",
+                        "surface-dim": "#0e0e13",
+                        "primary-fixed-dim": "#00deec",
+                        "primary": "#8ff5ff",
+                        "outline": "#76747b",
+                        "error-container": "#9f0519",
+                        "surface-container-low": "#131319",
+                        "on-error": "#490006",
+                        "on-background": "#f9f5fd",
+                        "on-secondary-container": "#fad8ff",
+                        "secondary-fixed": "#f3c0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Space Grotesk"],
+                        "label": ["Space Grotesk"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .inner-glow-cyan-10 {
+            box-shadow: inset 0 0 10px rgba(143, 245, 255, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e0e13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #48474d;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00eefc;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar Shell -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl border-b border-cyan-500/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] flex justify-between items-center px-8 h-16 w-full transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-6">
+<span class="text-2xl font-bold tracking-tighter text-cyan-400 drop-shadow-[0_0_10px_rgba(0,240,255,0.5)] font-['Space_Grotesk']">ORCHESTRATOR</span>
+<div class="hidden md:flex items-center gap-8 text-['Space_Grotesk'] tracking-tight">
+<a class="text-slate-400 hover:text-cyan-200 transition-colors hover:bg-cyan-500/5 px-2" href="#">Dashboard</a>
+<a class="text-cyan-400 border-b-2 border-cyan-400 pb-1 hover:bg-cyan-500/5 px-2" href="#">Test Logs</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors hover:bg-cyan-500/5 px-2" href="#">Bio</a>
+<a class="text-slate-400 hover:text-cyan-200 transition-colors hover:bg-cyan-500/5 px-2" href="#">Map</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-1.5 rounded border border-outline-variant/30">
+<span class="material-symbols-outlined text-sm text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-mono w-48 text-primary" placeholder="Search logs..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-cyan-400 p-2 hover:bg-cyan-500/5 rounded transition-all">account_tree</button>
+<button class="material-symbols-outlined text-cyan-400 p-2 hover:bg-cyan-500/5 rounded transition-all">settings</button>
+<div class="w-8 h-8 rounded-full border border-cyan-400/30 overflow-hidden">
+<img alt="Lasitha Wijenayake Profile" class="w-full h-full object-cover" data-alt="professional portrait of a tech professional with soft blue ambient studio lighting high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrMzy8gJdFhn7IK_qR0qz9luxCA_GqqOFy7ZCN-4TrNfyDRbHUigd61oOsrlQDMJp7NGPcEQlQ6SkTrWcN_BxiJCG1ul9H_pEsOuNl2ztl2MUtsEC8OW76giD6be__TU-sHBuAL1NaOMBG9mPDr7BKFYpuYJiyJ0nVrj9KEr04O6LfZBK5DoojChxOifIL2bik3e5ZneciXaQFhUrwa-zlJLW83ghVQ1eQjj-NO46MAF3YR3MlGiMwm_5MyX2D_GsD70k8lGMp5-d9"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 bg-slate-950/40 backdrop-blur-lg border-r border-cyan-500/10 flex flex-col py-6 px-4 gap-8 z-40 hidden lg:flex font-['JetBrains_Mono'] text-xs uppercase tracking-widest">
+<div class="flex flex-col gap-1 px-2 border-l-2 border-cyan-400/20">
+<span class="text-cyan-400 font-bold">MISSION CONTROL</span>
+<span class="text-slate-500 lowercase text-[10px] tracking-normal">Active Session: 0x8F92</span>
+</div>
+<nav class="flex flex-col gap-4">
+<a class="flex items-center gap-3 py-3 px-3 transition-transform duration-200 active:scale-95 text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50" href="#">
+<span class="material-symbols-outlined">terminal</span>
+                Terminal
+            </a>
+<a class="flex items-center gap-3 py-3 px-3 transition-transform duration-200 active:scale-95 bg-cyan-500/10 text-cyan-400 border-r-4 border-cyan-400" href="#">
+<span class="material-symbols-outlined">insights</span>
+                Pulse
+            </a>
+<a class="flex items-center gap-3 py-3 px-3 transition-transform duration-200 active:scale-95 text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50" href="#">
+<span class="material-symbols-outlined">biotech</span>
+                Diagnostic
+            </a>
+<a class="flex items-center gap-3 py-3 px-3 transition-transform duration-200 active:scale-95 text-slate-500 hover:text-cyan-300 hover:bg-slate-900/50" href="#">
+<span class="material-symbols-outlined">hub</span>
+                Nodes
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-2">
+<a class="flex items-center gap-3 py-2 px-3 text-slate-500 hover:text-cyan-300 transition-colors" href="#">
+<span class="material-symbols-outlined">sensors</span>
+                System Status
+            </a>
+<a class="flex items-center gap-3 py-2 px-3 text-error-dim hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">power_settings_new</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 px-8 pb-12 min-h-screen">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-mono text-xs text-primary-fixed uppercase tracking-[0.3em]">Live Core Stream</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-headline font-bold tracking-tighter text-on-surface">Test Automation Logs</h1>
+<p class="text-on-surface-variant font-mono text-sm mt-2">ENGINEER: Lasitha Wijenayake // SECTOR: CI/CD Pipeline</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/20 flex flex-col items-end">
+<span class="text-on-surface-variant text-[10px] font-mono uppercase">Global Coverage</span>
+<span class="text-2xl font-bold text-primary font-headline">98.4%</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/20 flex flex-col items-end">
+<span class="text-on-surface-variant text-[10px] font-mono uppercase">Build Health</span>
+<span class="text-2xl font-bold text-secondary font-headline">STABLE</span>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout for Logs -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<!-- GitHub & NPM Activity Visualizers -->
+<div class="xl:col-span-4 flex flex-col gap-6">
+<!-- GitHub Card -->
+<div class="bg-surface-container-low/60 backdrop-blur-md p-6 rounded-xl border border-outline-variant/10 inner-glow-cyan-10 flex flex-col h-64 overflow-hidden relative group">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed">folder_shared</span>
+<span class="font-mono text-xs text-on-surface-variant">GITHUB REPOS</span>
+</div>
+<span class="text-primary-fixed text-[10px] font-mono">ID: GH_17</span>
+</div>
+<img alt="GitHub Repository Overview" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-500 mix-blend-luminosity" data-alt="Screenshot of a dark themed code repository list with green activity charts and monospaced text elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnMOltP734vi_HzKDsHEjwNLQ97Xt79YMtA0dIfbNA33YdiyP9bm3EU8sCxneZDXmUS0Rpki7PcaT30ZQN_JXO3vABYdhne-ASVxEV8sK8uN-S2zrRpwqmuLYpcV2aSX0_bjp3Yt8CuvYHVNZNy9fe4pAY1ala3Hyn0Oc8uXCLnz6KIiGVRggnL_mqILS5myRiztTYxNDiKBYecb5Wk7cL5-XUZsiURfgirAX8ij6kyZfwi7C7UtT-kkOYFKATuRAk4a0MI490vcwI"/>
+<div class="mt-auto relative z-10">
+<h3 class="text-xl font-bold text-primary mb-1">Source Control</h3>
+<p class="text-on-surface-variant text-xs font-mono">Analyzing 42 active repositories across production and staging environments.</p>
+</div>
+</div>
+<!-- NPM Card -->
+<div class="bg-surface-container-low/60 backdrop-blur-md p-6 rounded-xl border border-outline-variant/10 inner-glow-cyan-10 flex flex-col h-64 overflow-hidden relative group">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-dim">package</span>
+<span class="font-mono text-xs text-on-surface-variant">NPM REGISTRY</span>
+</div>
+<span class="text-secondary-dim text-[10px] font-mono">ID: NPM_16</span>
+</div>
+<img alt="NPM Package Distribution" class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-500 mix-blend-luminosity" data-alt="Vibrant terminal screen displaying dependency graphs and installation statistics in purple and cyan tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmXcNulT6TupNDQO0IioUlus43eExJyVPaScGV5GfZZKJtSFQpYxyfnUSZYt4cNDImTzZChVTSgYVcDuTMISfoZ0iEU1VlCnU6t-xMA9GLlChyAyz8W3bjecAWQDr64otUtGOzM2CUgwitgPaFO3q6tbpxVxvXG-qDJaqPWUwKgHC7NRaWpLmxR8a5Lq_HMOxnHozhbF3q3Dkz12m2z4MEOvnhbIKLRnW__TzBrgdWPhiAgbY6p8l46IsMgCUd_w_JL8g6skhYvk4y"/>
+<div class="mt-auto relative z-10">
+<h3 class="text-xl font-bold text-secondary mb-1">Package Ecosystem</h3>
+<p class="text-on-surface-variant text-xs font-mono">Monitoring weekly downloads and vulnerability assessments for public modules.</p>
+</div>
+</div>
+</div>
+<!-- Main Technical Log Table -->
+<div class="xl:col-span-8 bg-surface-container-low/60 backdrop-blur-md p-0 rounded-xl border border-outline-variant/10 overflow-hidden flex flex-col">
+<div class="p-6 border-b border-outline-variant/10 flex justify-between items-center bg-surface-container-highest/30">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary/10 rounded">
+<span class="material-symbols-outlined text-primary text-sm">database</span>
+</div>
+<h2 class="font-headline font-bold text-xl uppercase tracking-wider">Automated Log Sequence</h2>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface-variant rounded">FILTER: ALL_TRANSACTIONS</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse font-mono text-xs">
+<thead class="bg-surface-container-highest/50 text-outline uppercase tracking-tighter">
+<tr>
+<th class="px-6 py-4 font-medium">Timestamp</th>
+<th class="px-6 py-4 font-medium">Package / Repo</th>
+<th class="px-6 py-4 font-medium text-center">Status</th>
+<th class="px-6 py-4 font-medium text-center">Coverage</th>
+<th class="px-6 py-4 font-medium text-right">Method</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Trending Row -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 text-outline whitespace-nowrap">2023-11-24 09:12:44</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-primary-fixed font-bold">cypress-intercept-search</span>
+<span class="text-[10px] text-outline-variant">npm/v2.4.0-stable</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-2 py-0.5 rounded bg-primary-container/20 text-primary-fixed border border-primary/30 text-[10px] font-bold">DEPLOYED/TRENDING</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-on-surface">99.2%</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-primary-fixed">200 OK</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-6 py-4 text-outline whitespace-nowrap">2023-11-24 08:45:12</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-on-surface">cypress-plugin-store</span>
+<span class="text-[10px] text-outline-variant">github/master</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-[10px]">ACTIVE</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-on-surface">97.8%</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-on-surface-variant">200 OK</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-6 py-4 text-outline whitespace-nowrap">2023-11-24 08:30:05</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-on-surface">test-data-factory</span>
+<span class="text-[10px] text-outline-variant">github/prod</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-[10px]">ACTIVE</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-on-surface">96.5%</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-on-surface-variant">200 OK</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-error/5 transition-colors">
+<td class="px-6 py-4 text-outline whitespace-nowrap">2023-11-24 07:15:22</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-on-surface">ui-regression-suite</span>
+<span class="text-[10px] text-outline-variant">github/experimental</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-2 py-0.5 rounded bg-error-container/20 text-error border border-error/30 text-[10px]">RETRIED</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-error-dim">84.0%</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-error">500 ERR</span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-6 py-4 text-outline whitespace-nowrap">2023-11-23 23:59:59</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-on-surface">performance-benchmark</span>
+<span class="text-[10px] text-outline-variant">npm/v1.0.4</span>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-block px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-[10px]">ARCHIVED</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-on-surface">100%</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-on-surface-variant">200 OK</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-highest/20 border-t border-outline-variant/10 flex justify-between items-center text-[10px] font-mono text-outline">
+<span>RECORDING_ACTIVE: [TRUE]</span>
+<div class="flex gap-4">
+<button class="hover:text-primary transition-colors">PREV_PAGE</button>
+<button class="text-primary border-b border-primary">01</button>
+<button class="hover:text-primary transition-colors">02</button>
+<button class="hover:text-primary transition-colors">NEXT_PAGE</button>
+</div>
+</div>
+</div>
+</div>
+<!-- System Diagnostics Section -->
+<section class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-low border border-outline-variant/10 p-6 rounded-xl flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-8 -mt-8 group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-primary text-3xl">speed</span>
+<div>
+<h4 class="text-on-surface-variant text-xs font-mono uppercase">Execution Speed</h4>
+<p class="text-2xl font-bold font-headline mt-1 text-on-surface">42ms <span class="text-sm font-normal text-outline">avg</span></p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/10 p-6 rounded-xl flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-full -mr-8 -mt-8 group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-secondary text-3xl">cloud_sync</span>
+<div>
+<h4 class="text-on-surface-variant text-xs font-mono uppercase">Sync Latency</h4>
+<p class="text-2xl font-bold font-headline mt-1 text-on-surface">0.02s <span class="text-sm font-normal text-outline">delta</span></p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/10 p-6 rounded-xl flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-container/5 rounded-full -mr-8 -mt-8 group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-primary-fixed text-3xl">security</span>
+<div>
+<h4 class="text-on-surface-variant text-xs font-mono uppercase">Vuln. Scans</h4>
+<p class="text-2xl font-bold font-headline mt-1 text-on-surface">0 <span class="text-sm font-normal text-outline">critical</span></p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/10 p-6 rounded-xl flex flex-col gap-4 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-error/5 rounded-full -mr-8 -mt-8 group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-error text-3xl">memory</span>
+<div>
+<h4 class="text-on-surface-variant text-xs font-mono uppercase">Heap Usage</h4>
+<p class="text-2xl font-bold font-headline mt-1 text-on-surface">1.2GB <span class="text-sm font-normal text-outline">max</span></p>
+</div>
+</div>
+</section>
+</main>
+<!-- Terminal Footer Status (Mobile Navigation Pivot) -->
+<footer class="md:hidden fixed bottom-0 w-full bg-slate-950/80 backdrop-blur-xl border-t border-cyan-500/10 flex justify-around items-center h-16 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[8px] uppercase font-mono">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-cyan-400">
+<span class="material-symbols-outlined">database</span>
+<span class="text-[8px] uppercase font-mono">Logs</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[8px] uppercase font-mono">Profile</span>
+</button>
+</footer>
+</body></html>
